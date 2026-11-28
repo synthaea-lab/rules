@@ -199,7 +199,7 @@ In double quotes, `"\sc.exe"` is an invalid escape and the file does not parse.
 ## What a match becomes
 
 On the agent, every exec event is evaluated against the loaded rules on the capture thread
-([`DetectionSink::detect_exec`](https://github.com/synthaea-lab/agent/blob/main/apps/agent/src/sink/mod.rs)).
+([`DetectionSink::detect_exec`](https://github.com/synthaea-lab/agent/blob/main/crates/pipeline/src/sink/mod.rs)).
 Each matching rule becomes a detection with:
 
 | Detection field | Value |

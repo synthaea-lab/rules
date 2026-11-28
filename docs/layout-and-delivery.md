@@ -73,10 +73,10 @@ The agent reads every kind of content from one directory, the content root:
 | `ioc/<feed>.txt` | `<content-dir>/ioc/<feed>.txt` |
 
 The content root defaults to `<storage.state_dir>/content`
-([`default_content_dir`](https://github.com/synthaea-lab/agent/blob/main/apps/agent/src/content.rs)).
+([`default_content_dir`](https://github.com/synthaea-lab/agent/blob/main/crates/delivery/src/content.rs)).
 `agent run --content-dir <dir>` overrides it; a relative value is tried next to the agent binary
 first, then against the working directory
-([`resolve_content_root`](https://github.com/synthaea-lab/agent/blob/main/apps/agent/src/sink/mod.rs)).
+([`resolve_content_root`](https://github.com/synthaea-lab/agent/blob/main/crates/pipeline/src/sink/mod.rs)).
 
 Note the asymmetry: Sigma and YARA rules live under `rules/` on the agent, IOC feeds do not. That
 is why a checkout of this repository named `rules` can serve directly as the `rules/` part of a
