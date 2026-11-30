@@ -1,0 +1,29 @@
+title: PowerShell version-2 down-level engine requested
+description: >
+  Detects a request for the PowerShell version-2 (down-level) engine through the
+  -Version flag, including the -v and -ver abbreviations, carrying the value 2.
+  Windows PowerShell 2.0 predates AMSI and script-block logging, so an attacker
+  requests it to run script without those defenses (ATT&CK T1562.010, Downgrade
+  Attack). Only powershell.exe is matched, since pwsh has no down-level engine.
+  Matching on the command line observes the request, not whether the version-2
+  engine is installed or was actually loaded.
+tags:
+  - attack.defense_evasion
+  - attack.t1562.010
+  - synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+  - Legacy applications, installers and management scripts that launch
+    'powershell -Version 2' for compatibility with code that does not run under a
+    newer engine.
+  - A command line where '-Version 2.x' is an argument to a cmdlet (for example
+    'Install-Module -Version 2.5') rather than a request for the version-2 host;
+    the rule cannot tell the two apart from the command line alone.
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - ' -version 2'
+      - ' -ver 2'
+      - ' -v 2'
+  condition: selection
