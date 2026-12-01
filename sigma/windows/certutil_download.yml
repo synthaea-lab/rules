@@ -1,0 +1,24 @@
+title: Certutil downloads a file over HTTP
+description: >
+  Detects certutil.exe fetching a remote file through its URL-cache or verifyctl
+  options, a living-off-the-land ingress-tool-transfer technique. Requires a
+  download verb together with an http reference; certificate installation and
+  local -encode/-decode are outside this rule. Adapted from SigmaHQ (DRL 1.1);
+  OriginalFileName selector dropped.
+tags:
+  - attack.command_and_control
+  - attack.t1105
+  - synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+  - Rare administrative or scripted certificate retrieval that uses certutil's
+    URL options against an internal endpoint.
+detection:
+  selection_verb:
+    Image|endswith: '\certutil.exe'
+    CommandLine|contains:
+      - 'urlcache'
+      - 'verifyctl'
+  selection_http:
+    CommandLine|contains: 'http'
+  condition: selection_verb and selection_http

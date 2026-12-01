@@ -1,0 +1,25 @@
+title: Timestamps altered on a systemd service file with touch
+description: >
+  Detects touch used with a timestamp flag (-t/-r/-d) against a .service unit
+  file, backdating a freshly planted systemd persistence unit to hide it. Keys
+  on a timestamp flag together with a .service target; creating or touching a
+  unit without a timestamp flag is outside this rule. Adapted and generalized
+  from SigmaHQ (DRL 1.1): the upstream rule keyed only on -t; -r and -d are the
+  reference/date forms of the same timestomp.
+tags:
+  - attack.defense_evasion
+  - attack.t1070.006
+  - synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+  - Packaging or configuration-management tooling that normalises timestamps on
+    unit files.
+detection:
+  selection:
+    Image|endswith: '/touch'
+    CommandLine|contains:
+      - ' -t '
+      - ' -r '
+      - ' -d '
+    CommandLine|endswith: '.service'
+  condition: selection

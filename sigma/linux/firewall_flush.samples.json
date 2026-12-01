@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/sbin/iptables",
+    "cmdline": "iptables -F"
+  },
+  "non_matching": {
+    "image": "/usr/sbin/iptables",
+    "cmdline": "iptables -L -n",
+    "note": "Near miss: listing the ruleset uses the same binary but no flush flag; the boundary is -F/-X/-Z, not iptables itself."
+  }
+}

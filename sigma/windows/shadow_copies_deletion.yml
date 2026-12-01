@@ -1,0 +1,29 @@
+title: Shadow copies deleted with a system utility
+description: >
+  Detects vssadmin, wmic, PowerShell or diskshadow deleting volume shadow
+  copies, the recovery-inhibition step that typically precedes ransomware
+  encryption. The command line must carry both 'shadow' and 'delete'; listing
+  or resizing shadow storage, and backup-catalog deletion with wbadmin, are
+  deliberately outside this rule. It observes the submitted command, not its
+  success. Adapted from SigmaHQ (DRL 1.1); OriginalFileName selectors dropped
+  because the agent does not populate PE fields at Sigma time.
+tags:
+  - attack.impact
+  - attack.t1490
+  - synthaea.coverage.privesc_impact
+level: high
+falsepositives:
+  - Administrators or backup software pruning shadow copies during an approved
+    storage-reclamation or imaging task.
+detection:
+  selection:
+    Image|endswith:
+      - '\vssadmin.exe'
+      - '\wmic.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\diskshadow.exe'
+    CommandLine|contains|all:
+      - 'shadow'
+      - 'delete'
+  condition: selection

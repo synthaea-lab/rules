@@ -30,5 +30,14 @@ THIRD-PARTY SOFTWARE
 --------------------------------------------------------------------------------
 
 This repository vendors no third-party source code. Dependencies are fetched
-by the build tooling and remain under their own licenses; this repository holds
-detection content only, written by the project's contributors.
+by the build tooling and remain under their own licenses.
+
+Most detection content is written by the project's contributors. Some Sigma
+rules are adapted from third-party rule sets whose license permits
+redistribution and modification (currently SigmaHQ/sigma, under the Detection
+Rule License 1.1). Those rules are rewritten into the engine's supported format,
+and the attribution their license requires -- original author, a link to the
+source, and the license -- is recorded in THIRD_PARTY.md. Only licenses that
+clearly permit redistribution in this Apache-2.0 repository are accepted (DRL
+1.1, MIT, BSD, CC0, Apache-2.0, public domain); see
+docs/third-party-registries.md.

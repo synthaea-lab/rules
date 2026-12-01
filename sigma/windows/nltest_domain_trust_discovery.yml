@@ -1,0 +1,23 @@
+title: Domain trust discovery via nltest
+description: >
+  Detects nltest.exe enumerating domain trusts or domain controllers, a
+  discovery step common before lateral movement. Keys on the trust and
+  DC-listing flags; an nltest invocation without one of them is outside this
+  rule. Adapted from SigmaHQ (DRL 1.1); OriginalFileName selector dropped.
+tags:
+  - attack.discovery
+  - attack.t1482
+  - synthaea.coverage.discovery_lateral
+level: medium
+falsepositives:
+  - Domain administrators or inventory tooling enumerating trusts during
+    legitimate directory maintenance.
+detection:
+  selection:
+    Image|endswith: '\nltest.exe'
+    CommandLine|contains:
+      - 'domain_trusts'
+      - 'all_trusts'
+      - 'dclist:'
+      - 'trusted_domains'
+  condition: selection
