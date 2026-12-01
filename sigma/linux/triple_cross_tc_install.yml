@@ -1,0 +1,20 @@
+title: Triple Cross rootkit tc filter install
+description: sudo tc qdisc/filter on enp0s3, the exact commands the Triple Cross eBPF rootkit's installer
+  runs to attach its traffic-control programs. Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.defense_evasion
+- attack.t1014
+- synthaea.coverage.defense_evasion
+level: high
+falsepositives:
+- A lab reproducing Triple Cross.
+detection:
+  selection:
+    Image|endswith: /sudo
+    CommandLine|contains|all:
+    - ' tc '
+    - ' enp0s3 '
+    CommandLine|contains:
+    - ' qdisc '
+    - ' filter '
+  condition: selection

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/python",
+    "cmdline": "python  -c  os.system( /bin/bash"
+  },
+  "non_matching": {
+    "image": "/usr/bin/python3",
+    "cmdline": "python3 -c 'import os; os.system(\"date\")'",
+    "note": "Near miss: os.system running a command, not a shell path; the boundary is the shell binary."
+  }
+}

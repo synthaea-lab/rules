@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/python",
+    "cmdline": "python import pty spawn"
+  },
+  "non_matching": {
+    "image": "/usr/bin/python3",
+    "cmdline": "python3 -c 'import os; print(os.getpid())'",
+    "note": "Near miss: a one-liner without pty; the boundary is pty plus spawn."
+  }
+}

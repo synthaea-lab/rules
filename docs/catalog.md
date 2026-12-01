@@ -20,6 +20,7 @@ a rule.
 | [`audit_service_masked_now`](../sigma/linux/audit_service_masked_now.yml) | Linux audit daemon masked and stopped immediately | medium | T1562.001 | no |
 | [`awk_shell_escape`](../sigma/linux/awk_shell_escape.yml) | Shell spawned from awk's system() in a BEGIN block | high | T1059.004 | no |
 | [`base64_pipe_shell`](../sigma/linux/base64_pipe_shell.yml) | Base64-encoded command piped to a shell | high | T1059.004, T1027 | no |
+| [`base64_shebang_in_cli`](../sigma/linux/base64_shebang_in_cli.yml) | Base64-encoded shell shebang on a command line | medium | T1140, T1059.004 | no |
 | [`bpftrace_unsafe`](../sigma/linux/bpftrace_unsafe.yml) | bpftrace run with --unsafe | medium | T1059.004 | no |
 | [`browser_spawned_shell`](../sigma/linux/browser_spawned_shell.yml) | Browser spawned a shell | medium | T1189, T1059.004 | yes |
 | [`capsh_shell`](../sigma/linux/capsh_shell.yml) | Shell started through capsh | high | T1059.004 | no |
@@ -27,32 +28,47 @@ a rule.
 | [`crypto_miner_arguments`](../sigma/linux/crypto_miner_arguments.yml) | Cryptominer command-line arguments | high | T1496 | no |
 | [`curl_upload_to_cloud_storage`](../sigma/linux/curl_upload_to_cloud_storage.yml) | Linux curl uploads a file to a cloud storage endpoint | medium | T1567.002 | no |
 | [`curl_upload_to_paste_service`](../sigma/linux/curl_upload_to_paste_service.yml) | Linux curl uploads a file to a paste service | medium | T1567.003 | no |
+| [`download_to_tmp_and_run`](../sigma/linux/download_to_tmp_and_run.yml) | curl or wget download to /tmp run through sh -c | medium | T1105, T1059.004 | no |
 | [`env_shell`](../sigma/linux/env_shell.yml) | Shell started through env | medium | T1059.004 | no |
+| [`exploit_repo_cloned`](../sigma/linux/exploit_repo_cloned.yml) | git clone of an exploit or PoC repository | medium | T1588.005 | no |
 | [`find_exec_shell`](../sigma/linux/find_exec_shell.yml) | Shell spawned by find -exec | medium | T1059.004 | no |
 | [`firewall_flush`](../sigma/linux/firewall_flush.yml) | Local firewall rules flushed with iptables | medium | T1562.004 | no |
 | [`flock_shell`](../sigma/linux/flock_shell.yml) | Shell started under flock -u | high | T1059.004 | no |
 | [`gcc_wrapper_shell`](../sigma/linux/gcc_wrapper_shell.yml) | Shell spawned through gcc -wrapper | high | T1059.004 | no |
+| [`gobrat_payload_discovery`](../sigma/linux/gobrat_payload_discovery.yml) | GobRAT payload names searched with grep | high | T1082 | no |
 | [`history_file_deleted`](../sigma/linux/history_file_deleted.yml) | Shell history file deleted | medium | T1070.003 | no |
+| [`java_spawned_shell_or_downloader`](../sigma/linux/java_spawned_shell_or_downloader.yml) | Java process starting a shell, downloader or Python | medium | T1190, T1059.004 | yes |
 | [`kaspersky_stopped`](../sigma/linux/kaspersky_stopped.yml) | Kaspersky Endpoint Security stopped | high | T1562.001 | no |
 | [`lolbin_shell_breakout`](../sigma/linux/lolbin_shell_breakout.yml) | GTFOBins - system binary used to spawn a shell | high | T1059.004, T1548 | no |
 | [`nice_shell`](../sigma/linux/nice_shell.yml) | Shell started under nice | high | T1059.004 | no |
+| [`node_spawned_credential_scanner`](../sigma/linux/node_spawned_credential_scanner.yml) | Node or Bun starting a credential scanner | high | T1552.001 | yes |
+| [`nohup_from_tmp`](../sigma/linux/nohup_from_tmp.yml) | nohup running a program from /tmp | medium | T1059.004 | no |
 | [`offensive_tool_executed`](../sigma/linux/offensive_tool_executed.yml) | Offensive security tool executed | high | T1588.002 | no |
 | [`passworded_home_archive`](../sigma/linux/passworded_home_archive.yml) | Passworded archive of Linux home data | medium | T1560.001 | no |
 | [`persistence`](../sigma/linux/persistence.yml) | Persistence via cron, SSH authorized_keys or systemd service | high | T1053.003, T1098.004, T1543.002 | no |
 | [`proc_mounted_hidepid`](../sigma/linux/proc_mounted_hidepid.yml) | procfs mounted with hidepid=2 | medium | T1564 | no |
+| [`python_base64_one_liner`](../sigma/linux/python_base64_one_liner.yml) | Python one-liner decoding base64 | high | T1059.006, T1027 | no |
+| [`python_os_system_shell`](../sigma/linux/python_os_system_shell.yml) | Python one-liner starting a shell with os.system | high | T1059.006 | no |
+| [`python_pty_spawn`](../sigma/linux/python_pty_spawn.yml) | Python spawning a pseudo-terminal | medium | T1059.006 | no |
 | [`reverse_shell`](../sigma/linux/reverse_shell.yml) | Reverse shell via /dev/tcp or nc/ncat with execution | critical | T1059.004, T1071 | no |
 | [`rsync_remote_shell_option`](../sigma/linux/rsync_remote_shell_option.yml) | Shell given to rsync as its remote shell | high | T1059.004 | no |
 | [`rsync_spawned_shell`](../sigma/linux/rsync_spawned_shell.yml) | Shell spawned by rsync | high | T1059.004 | yes |
 | [`security_tools_disabled`](../sigma/linux/security_tools_disabled.yml) | Firewall, SELinux or Carbon Black stopped or disabled | medium | T1562.001, T1562.004 | no |
 | [`setcap_shell_uid`](../sigma/linux/setcap_shell_uid.yml) | Setcap grants UID capability to a shell or interpreter | medium | T1548 | no |
 | [`shadow_file_copy`](../sigma/linux/shadow_file_copy.yml) | Shadow password database copied with cp | medium | T1003.008 | no |
+| [`shell_history_read`](../sigma/linux/shell_history_read.yml) | Shell history read with cat, head, tail or more | medium | T1552.003 | no |
 | [`shell_pipe_to_shell`](../sigma/linux/shell_pipe_to_shell.yml) | Shell one-liner piped into a second shell | medium | T1059.004 | no |
 | [`sleep_targets_masked`](../sigma/linux/sleep_targets_masked.yml) | Suspend or hibernate targets masked with systemctl | medium | T1653 | no |
 | [`ssh_command_shell`](../sigma/linux/ssh_command_shell.yml) | Shell spawned through an ssh ProxyCommand or LocalCommand | medium | T1059.004 | no |
+| [`ssm_agent_reregistered`](../sigma/linux/ssm_agent_reregistered.yml) | Amazon SSM agent registered with a new activation | medium | T1219 | no |
 | [`sudo_vim_shell_escape`](../sigma/linux/sudo_vim_shell_escape.yml) | Sudo launches Vim with an explicit shell escape | medium | T1548.003 | no |
+| [`suid_or_htpasswd_search`](../sigma/linux/suid_or_htpasswd_search.yml) | Search for SUID binaries or .htpasswd files | high | T1083, T1552.001 | no |
 | [`susp_tmp_exec`](../sigma/linux/susp_tmp_exec.yml) | Executable launched from a temporary or world-writable directory | medium | T1059, T1036 | no |
 | [`syslog_cleared`](../sigma/linux/syslog_cleared.yml) | Syslog file removed, truncated or redirected | high | T1070.002 | no |
 | [`touch_timestomp_service`](../sigma/linux/touch_timestomp_service.yml) | Timestamps altered on a systemd service file with touch | medium | T1070.006 | no |
+| [`triple_cross_execve_hijack`](../sigma/linux/triple_cross_execve_hijack.yml) | Triple Cross rootkit execve_hijack started | high | T1014 | no |
+| [`triple_cross_tc_install`](../sigma/linux/triple_cross_tc_install.yml) | Triple Cross rootkit tc filter install | high | T1014 | no |
+| [`trufflehog_scan`](../sigma/linux/trufflehog_scan.yml) | TruffleHog credential scan | medium | T1552.001 | no |
 | [`ufw_disabled`](../sigma/linux/ufw_disabled.yml) | UFW firewall disabled or stopped | medium | T1562.004 | no |
 | [`unshadow_live_password_databases`](../sigma/linux/unshadow_live_password_databases.yml) | Unshadow combines live account and password databases | medium | T1003.008 | no |
 | [`user_added_to_root_group`](../sigma/linux/user_added_to_root_group.yml) | User added to the root or sudoers group with usermod | medium | T1098 | no |

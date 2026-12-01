@@ -71,5 +71,21 @@ rule file and its Sigma `id`, and the upstream author(s). The source link for ev
 | `sigma/linux/offensive_tool_executed.yml` | `linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml` | `a015e032-146d-4717-8944-7a1884122111` | Nasreddine Bencherchali (Nextron Systems), Georg Lauenstein (sure[secure]) |
 | `sigma/linux/user_added_to_root_group.yml` | `linux/process_creation/proc_creation_lnx_usermod_susp_group.yml` | `6a50f16c-3b7b-42d1-b081-0fdd3ba70a73` | TuanLe (GTSC) |
 | `sigma/linux/bpftrace_unsafe.yml` | `linux/process_creation/proc_creation_lnx_bpftrace_unsafe_option_usage.yml` | `f8341cb2-ee25-43fa-a975-d8a5a9714b39` | Andreas Hunkeler (@Karneades) |
+| `sigma/linux/base64_shebang_in_cli.yml` | `linux/process_creation/proc_creation_lnx_base64_shebang_cli.yml` | `fe2f9663-41cb-47e2-b954-8a228f3b9dff` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/download_to_tmp_and_run.yml` | `linux/process_creation/proc_creation_lnx_curl_wget_exec_tmp.yml` | `a2d9e2f3-0f43-4c7a-bcd9-9acfc0d723aa` | Aayush Gupta |
+| `sigma/linux/gobrat_payload_discovery.yml` | `linux/process_creation/proc_creation_lnx_malware_gobrat_grep_payload_discovery.yml` | `e34cfa0c-0a50-4210-9cb3-5632d08eb041` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/nohup_from_tmp.yml` | `linux/process_creation/proc_creation_lnx_nohup_susp_execution.yml` | `457df417-8b9d-4912-85f3-9dbda39c3645` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/trufflehog_scan.yml` | `linux/process_creation/proc_creation_lnx_pua_trufflehog.yml` | `d7a650c4-226c-451e-948f-cc490db506aa` | Swachchhanda Shrawan Poudel (Nextron Systems) |
+| `sigma/linux/python_base64_one_liner.yml` | `linux/process_creation/proc_creation_lnx_python_base64_encoded_execution.yml` | `55e862a8-dd9c-4651-807a-f21fcad56716` | Hugh Ryan (HueCodes), Swachchhanda Shrawan Poudel (Nextron Systems) |
+| `sigma/linux/python_pty_spawn.yml` | `linux/process_creation/proc_creation_lnx_python_pty_spawn.yml` | `c4042d54-110d-45dd-a0e1-05c47822c937` | Nextron Systems |
+| `sigma/linux/python_os_system_shell.yml` | `linux/process_creation/proc_creation_lnx_python_shell_os_system.yml` | `2d2f44ff-4611-4778-a8fc-323a0e9850cc` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/ssm_agent_reregistered.yml` | `linux/process_creation/proc_creation_lnx_ssm_agent_abuse.yml` | `f9b3edc5-3322-4fc7-8aa3-245d646cc4b7` | Muhammad Faisal |
+| `sigma/linux/exploit_repo_cloned.yml` | `linux/process_creation/proc_creation_lnx_susp_git_clone.yml` | `cfec9d29-64ec-4a0f-9ffe-0fdb856d5446` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/shell_history_read.yml` | `linux/process_creation/proc_creation_lnx_susp_history_recon.yml` | `d7821ff1-4527-4e33-9f84-d0d57fa2fb66` | Florian Roth (Nextron Systems) |
+| `sigma/linux/java_spawned_shell_or_downloader.yml` | `linux/process_creation/proc_creation_lnx_susp_java_children.yml` | `d292e0af-9a18-420c-9525-ec0ac3936892` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/suid_or_htpasswd_search.yml` | `linux/process_creation/proc_creation_lnx_susp_recon_indicators.yml` | `0cf7a157-8879-41a2-8f55-388dd23746b7` | Florian Roth (Nextron Systems) |
+| `sigma/linux/node_spawned_credential_scanner.yml` | `linux/process_creation/proc_creation_lnx_susp_script_interpretor_spawn_credential_scanner.yml` | `f0025a69-e1b7-4dda-a53c-db21fa2d4071` | Swachchhanda Shrawan Poudel (Nextron Systems) |
+| `sigma/linux/triple_cross_tc_install.yml` | `linux/process_creation/proc_creation_lnx_triple_cross_rootkit_install.yml` | `22236d75-d5a0-4287-bf06-c93b1770860f` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/triple_cross_execve_hijack.yml` | `linux/process_creation/proc_creation_lnx_triple_cross_rootkit_execve_hijack.yml` | `0326c3c8-7803-4a0f-8c5c-368f747f7c3e` | Nasreddine Bencherchali (Nextron Systems) |
 
 When adding or removing an imported rule, update this table in the same pull request.

@@ -1,0 +1,24 @@
+title: curl or wget download to /tmp run through sh -c
+description: 'A sh -c command line that calls curl or wget and names /tmp or /dev/shm: the download-and-run
+  one-liner. Installers use the same shape, hence medium instead of upstream''s high. Adapted from SigmaHQ
+  (DRL 1.1).'
+tags:
+- attack.execution
+- attack.t1105
+- attack.t1059.004
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- Installer and provisioning scripts that fetch into /tmp (upstream note).
+detection:
+  selection_downloader:
+    CommandLine|contains:
+    - /curl
+    - /wget
+  selection_tmp:
+    CommandLine|contains:
+    - /tmp/
+    - /dev/shm/
+  selection_executor:
+    CommandLine|contains: sh -c
+  condition: all of selection_*

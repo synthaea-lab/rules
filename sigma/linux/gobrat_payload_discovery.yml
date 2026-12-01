@@ -1,0 +1,19 @@
+title: GobRAT payload names searched with grep
+description: grep for the file names GobRAT's loader checks before it drops its payload (apached, frpc,
+  sshd.sh, zone.arm). Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.discovery
+- attack.t1082
+- synthaea.coverage.discovery
+level: high
+falsepositives:
+- An analyst hunting for GobRAT by its file names.
+detection:
+  selection:
+    Image|endswith: /grep
+    CommandLine|contains:
+    - apached
+    - frpc
+    - sshd.sh
+    - zone.arm
+  condition: selection

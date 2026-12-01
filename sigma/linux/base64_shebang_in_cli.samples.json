@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/echo",
+    "cmdline": "echo IyEvYmluL2Jhc2"
+  },
+  "non_matching": {
+    "image": "/usr/bin/echo",
+    "cmdline": "echo SGVsbG8gd29ybGQK",
+    "note": "Near miss: base64 text that is not a shebang; the boundary is an encoded #!/bin/<shell>."
+  }
+}

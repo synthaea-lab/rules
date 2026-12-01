@@ -1,0 +1,20 @@
+title: Base64-encoded shell shebang on a command line
+description: 'A command line carries the base64 form of a #!/bin/<shell> shebang: a script smuggled in
+  encoded, to be decoded and run. Adapted from SigmaHQ (DRL 1.1).'
+tags:
+- attack.defense_evasion
+- attack.t1140
+- attack.t1059.004
+- synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+- Administration scripts that pass an encoded script on purpose (upstream note).
+detection:
+  selection:
+    CommandLine|contains:
+    - IyEvYmluL2Jhc2
+    - IyEvYmluL2Rhc2
+    - IyEvYmluL3pza
+    - IyEvYmluL2Zpc2
+    - IyEvYmluL3No
+  condition: selection

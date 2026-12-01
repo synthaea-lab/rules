@@ -1,0 +1,19 @@
+title: Amazon SSM agent registered with a new activation
+description: amazon-ssm-agent -register with a code, an id and a region attaches the host to an SSM account,
+  which an attacker uses as a remote-access channel. Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.command_and_control
+- attack.t1219
+- synthaea.coverage.command_and_control
+level: medium
+falsepositives:
+- Administrators enrolling a host in their own SSM fleet (upstream note).
+detection:
+  selection:
+    Image|endswith: /amazon-ssm-agent
+    CommandLine|contains|all:
+    - '-register '
+    - '-code '
+    - '-id '
+    - '-region '
+  condition: selection

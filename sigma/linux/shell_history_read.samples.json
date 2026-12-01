@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/cat",
+    "cmdline": "cat /.bash_history"
+  },
+  "non_matching": {
+    "image": "/usr/bin/cat",
+    "cmdline": "cat /home/alice/.bashrc",
+    "note": "Near miss: another dotfile; the boundary is a history file."
+  }
+}

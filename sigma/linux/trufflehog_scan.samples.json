@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/trufflehog",
+    "cmdline": "trufflehog "
+  },
+  "non_matching": {
+    "image": "/usr/local/bin/gitleaks",
+    "cmdline": "gitleaks detect --source .",
+    "note": "Near miss: another scanner without --results=verified; the boundary is trufflehog or a verified-only scan."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/amazon-ssm-agent",
+    "cmdline": "amazon-ssm-agent -register  -code  -id  -region "
+  },
+  "non_matching": {
+    "image": "/usr/bin/amazon-ssm-agent",
+    "cmdline": "amazon-ssm-agent -version",
+    "note": "Near miss: the agent without -register; the boundary is a registration."
+  }
+}

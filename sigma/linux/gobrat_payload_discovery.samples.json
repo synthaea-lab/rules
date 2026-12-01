@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/grep",
+    "cmdline": "grep apached"
+  },
+  "non_matching": {
+    "image": "/usr/bin/grep",
+    "cmdline": "grep sshd /var/log/auth.log",
+    "note": "Near miss: grep for sshd; the boundary is GobRAT's file names."
+  }
+}
