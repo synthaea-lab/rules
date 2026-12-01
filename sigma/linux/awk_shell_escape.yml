@@ -1,0 +1,27 @@
+title: Shell spawned from awk's system() in a BEGIN block
+description: 'awk (gawk, mawk, nawk) runs system() in a BEGIN block with a shell path on the command line:
+  the GTFOBins escape that turns an allowed awk into a shell. Adapted from SigmaHQ (DRL 1.1), detection
+  unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: high
+falsepositives:
+- A script that starts a shell from awk on purpose; rare, since awk's system() already uses one.
+detection:
+  selection_img:
+    Image|endswith:
+    - /awk
+    - /gawk
+    - /mawk
+    - /nawk
+    CommandLine|contains: BEGIN {system
+  selection_cli:
+    CommandLine|contains:
+    - /bin/bash
+    - /bin/dash
+    - /bin/fish
+    - /bin/sh
+    - /bin/zsh
+  condition: all of selection_*

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/env",
+    "cmdline": "env /bin/bash"
+  },
+  "non_matching": {
+    "image": "/usr/bin/env",
+    "cmdline": "env LANG=C sort names.txt",
+    "note": "Near miss: env running a command with a changed environment; the boundary is a shell path."
+  }
+}

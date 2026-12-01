@@ -1,0 +1,23 @@
+title: Shell started under flock -u
+description: 'flock -u with a shell path: the GTFOBins escape for an allowed flock. A job serialised with
+  flock -n/-x and -c does not use -u and is outside this rule. Adapted from SigmaHQ (DRL 1.1), detection
+  unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: high
+falsepositives:
+- A script that unlocks and starts a shell in one flock call; not seen in common tooling.
+detection:
+  selection_img:
+    Image|endswith: /flock
+    CommandLine|contains: ' -u '
+  selection_cli:
+    CommandLine|contains:
+    - /bin/bash
+    - /bin/dash
+    - /bin/fish
+    - /bin/sh
+    - /bin/zsh
+  condition: all of selection_*

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/rvim",
+    "cmdline": "rvim  --cmd  :!/"
+  },
+  "non_matching": {
+    "image": "/usr/bin/vim",
+    "cmdline": "vim -c 'set number' notes.txt",
+    "note": "Near miss: -c setting an option; the boundary is a shell, :! or an interpreter command."
+  }
+}

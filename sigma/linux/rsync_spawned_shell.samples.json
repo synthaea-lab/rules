@@ -1,0 +1,13 @@
+{
+  "matching": {
+    "image": "/usr/bin/ash",
+    "cmdline": "ash ",
+    "parentimage": "/usr/bin/rsync"
+  },
+  "non_matching": {
+    "image": "/usr/bin/ssh",
+    "parentimage": "/usr/bin/rsync",
+    "cmdline": "ssh backup rsync --server -logDtpre.iLsfxC . /srv/src/",
+    "note": "Near miss: rsync starting ssh, its normal child; the boundary is a shell as the child."
+  }
+}

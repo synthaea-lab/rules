@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/c89",
+    "cmdline": "c89 -wrapper /bin/bash,-s"
+  },
+  "non_matching": {
+    "image": "/usr/bin/gcc",
+    "cmdline": "gcc -O2 -o hello hello.c",
+    "note": "Near miss: an ordinary compile; the boundary is -wrapper with a shell."
+  }
+}

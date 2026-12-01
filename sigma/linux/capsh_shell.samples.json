@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/capsh",
+    "cmdline": "capsh  --"
+  },
+  "non_matching": {
+    "image": "/usr/sbin/capsh",
+    "cmdline": "capsh --print",
+    "note": "Near miss: capsh printing the capability set; the boundary is the trailing -- that starts a shell."
+  }
+}

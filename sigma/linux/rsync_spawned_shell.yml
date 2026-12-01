@@ -1,0 +1,28 @@
+title: Shell spawned by rsync
+description: 'A shell whose parent is rsync or rsyncd, without -e on its command line: rsync starting
+  a shell outside its remote-shell option, as an exploited rsyncd would. Adapted from SigmaHQ (DRL 1.1),
+  detection unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: high
+falsepositives:
+- rsync configured with a pre-xfer or post-xfer exec script that runs through a shell.
+detection:
+  selection:
+    ParentImage|endswith:
+    - /rsync
+    - /rsyncd
+    Image|endswith:
+    - /ash
+    - /bash
+    - /csh
+    - /dash
+    - /ksh
+    - /sh
+    - /tcsh
+    - /zsh
+  filter_main_expected:
+    CommandLine|contains: ' -e '
+  condition: selection and not 1 of filter_main_*

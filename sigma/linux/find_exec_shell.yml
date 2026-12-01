@@ -1,0 +1,24 @@
+title: Shell spawned by find -exec
+description: 'find with -exec and a shell path: the GTFOBins escape for an allowed find. Build and maintenance
+  scripts also run sh from -exec, hence medium. Adapted from SigmaHQ (DRL 1.1), detection unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- Build and maintenance scripts that run a shell for each file found (find . -exec /bin/sh -c '...' \;).
+detection:
+  selection_img:
+    Image|endswith: /find
+    CommandLine|contains|all:
+    - ' . '
+    - -exec
+  selection_cli:
+    CommandLine|contains:
+    - /bin/bash
+    - /bin/dash
+    - /bin/fish
+    - /bin/sh
+    - /bin/zsh
+  condition: all of selection_*

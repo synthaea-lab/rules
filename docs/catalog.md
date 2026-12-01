@@ -15,25 +15,37 @@ a rule.
 
 | Rule | Title | Level | ATT&CK | Lineage |
 | --- | --- | --- | --- | --- |
+| [`apt_hook_shell`](../sigma/linux/apt_hook_shell.yml) | Shell spawned through an apt Pre-Invoke hook | medium | T1059.004 | no |
 | [`audit_collection_disabled`](../sigma/linux/audit_collection_disabled.yml) | Linux audit collection explicitly disabled with auditctl | medium | T1562.001 | no |
 | [`audit_service_masked_now`](../sigma/linux/audit_service_masked_now.yml) | Linux audit daemon masked and stopped immediately | medium | T1562.001 | no |
+| [`awk_shell_escape`](../sigma/linux/awk_shell_escape.yml) | Shell spawned from awk's system() in a BEGIN block | high | T1059.004 | no |
 | [`base64_pipe_shell`](../sigma/linux/base64_pipe_shell.yml) | Base64-encoded command piped to a shell | high | T1059.004, T1027 | no |
 | [`browser_spawned_shell`](../sigma/linux/browser_spawned_shell.yml) | Browser spawned a shell | medium | T1189, T1059.004 | yes |
+| [`capsh_shell`](../sigma/linux/capsh_shell.yml) | Shell started through capsh | high | T1059.004 | no |
 | [`curl_upload_to_cloud_storage`](../sigma/linux/curl_upload_to_cloud_storage.yml) | Linux curl uploads a file to a cloud storage endpoint | medium | T1567.002 | no |
 | [`curl_upload_to_paste_service`](../sigma/linux/curl_upload_to_paste_service.yml) | Linux curl uploads a file to a paste service | medium | T1567.003 | no |
+| [`env_shell`](../sigma/linux/env_shell.yml) | Shell started through env | medium | T1059.004 | no |
+| [`find_exec_shell`](../sigma/linux/find_exec_shell.yml) | Shell spawned by find -exec | medium | T1059.004 | no |
 | [`firewall_flush`](../sigma/linux/firewall_flush.yml) | Local firewall rules flushed with iptables | medium | T1562.004 | no |
+| [`flock_shell`](../sigma/linux/flock_shell.yml) | Shell started under flock -u | high | T1059.004 | no |
+| [`gcc_wrapper_shell`](../sigma/linux/gcc_wrapper_shell.yml) | Shell spawned through gcc -wrapper | high | T1059.004 | no |
 | [`history_file_deleted`](../sigma/linux/history_file_deleted.yml) | Shell history file deleted | medium | T1070.003 | no |
 | [`lolbin_shell_breakout`](../sigma/linux/lolbin_shell_breakout.yml) | GTFOBins - system binary used to spawn a shell | high | T1059.004, T1548 | no |
+| [`nice_shell`](../sigma/linux/nice_shell.yml) | Shell started under nice | high | T1059.004 | no |
 | [`passworded_home_archive`](../sigma/linux/passworded_home_archive.yml) | Passworded archive of Linux home data | medium | T1560.001 | no |
 | [`persistence`](../sigma/linux/persistence.yml) | Persistence via cron, SSH authorized_keys or systemd service | high | T1053.003, T1098.004, T1543.002 | no |
 | [`reverse_shell`](../sigma/linux/reverse_shell.yml) | Reverse shell via /dev/tcp or nc/ncat with execution | critical | T1059.004, T1071 | no |
+| [`rsync_remote_shell_option`](../sigma/linux/rsync_remote_shell_option.yml) | Shell given to rsync as its remote shell | high | T1059.004 | no |
+| [`rsync_spawned_shell`](../sigma/linux/rsync_spawned_shell.yml) | Shell spawned by rsync | high | T1059.004 | yes |
 | [`setcap_shell_uid`](../sigma/linux/setcap_shell_uid.yml) | Setcap grants UID capability to a shell or interpreter | medium | T1548 | no |
 | [`shadow_file_copy`](../sigma/linux/shadow_file_copy.yml) | Shadow password database copied with cp | medium | T1003.008 | no |
 | [`shell_pipe_to_shell`](../sigma/linux/shell_pipe_to_shell.yml) | Shell one-liner piped into a second shell | medium | T1059.004 | no |
+| [`ssh_command_shell`](../sigma/linux/ssh_command_shell.yml) | Shell spawned through an ssh ProxyCommand or LocalCommand | medium | T1059.004 | no |
 | [`sudo_vim_shell_escape`](../sigma/linux/sudo_vim_shell_escape.yml) | Sudo launches Vim with an explicit shell escape | medium | T1548.003 | no |
 | [`susp_tmp_exec`](../sigma/linux/susp_tmp_exec.yml) | Executable launched from a temporary or world-writable directory | medium | T1059, T1036 | no |
 | [`touch_timestomp_service`](../sigma/linux/touch_timestomp_service.yml) | Timestamps altered on a systemd service file with touch | medium | T1070.006 | no |
 | [`unshadow_live_password_databases`](../sigma/linux/unshadow_live_password_databases.yml) | Unshadow combines live account and password databases | medium | T1003.008 | no |
+| [`vim_shell_escape`](../sigma/linux/vim_shell_escape.yml) | Shell spawned from vim's command line | high | T1059.004 | no |
 
 ## Windows (`sigma/windows/`)
 

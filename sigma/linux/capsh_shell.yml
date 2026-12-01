@@ -1,0 +1,15 @@
+title: Shell started through capsh
+description: 'capsh with a trailing -- starts a shell, keeping the capabilities capsh was given: the GTFOBins
+  escape for an allowed capsh. Adapted from SigmaHQ (DRL 1.1), detection unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: high
+falsepositives:
+- An administrator checking a capability set interactively with capsh --.
+detection:
+  selection:
+    Image|endswith: /capsh
+    CommandLine|endswith: ' --'
+  condition: selection
