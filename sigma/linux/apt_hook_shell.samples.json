@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/apt",
+    "cmdline": "apt APT::Update::Pre-Invoke::="
+  },
+  "non_matching": {
+    "image": "/usr/bin/apt-get",
+    "cmdline": "apt-get update",
+    "note": "Near miss: a plain update has no Pre-Invoke hook; the boundary is the hook option, not apt."
+  }
+}

@@ -1,0 +1,62 @@
+title: Syslog file removed, truncated or redirected
+description: '/var/log/syslog deleted (rm, unlink, shred -u), moved, truncated to zero, replaced by a
+  link to /dev/null or overwritten from /dev/null, or emptied by a shell redirection in a command line.
+  The upstream journalctl --vacuum/--rotate selection is dropped: the agent''s T1070.002 rule covers the
+  vacuum, and --rotate is routine maintenance. Adapted from SigmaHQ (DRL 1.1).'
+tags:
+- attack.defense_evasion
+- attack.t1070.002
+- synthaea.coverage.defense_evasion
+level: high
+falsepositives:
+- Log rotation tools that move or truncate syslog themselves (logrotate runs as its own process, not through
+  these commands).
+- An administrator reclaiming disk space by hand.
+detection:
+  selection_file:
+    CommandLine|contains: /var/log/syslog
+  selection_command_rm:
+    Image|endswith: /rm
+    CommandLine|contains:
+    - ' -r '
+    - ' -f '
+    - ' -rf '
+    - /var/log/syslog
+  selection_command_unlink:
+    Image|endswith: /unlink
+  selection_command_mv:
+    Image|endswith: /mv
+  selection_command_truncate:
+    Image|endswith: /truncate
+    CommandLine|contains|all:
+    - '0 '
+    - /var/log/syslog
+    CommandLine|contains:
+    - '-s '
+    - '-c '
+    - --size
+  selection_command_ln:
+    Image|endswith: /ln
+    CommandLine|contains|all:
+    - '/dev/null '
+    - /var/log/syslog
+    CommandLine|contains:
+    - '-sf '
+    - '-sfn '
+    - '-sfT '
+  selection_command_cp:
+    Image|endswith: /cp
+    CommandLine|contains: /dev/null
+  selection_command_shred:
+    Image|endswith: /shred
+    CommandLine|contains: '-u '
+  selection_unique_other:
+    CommandLine|contains:
+    - ' > /var/log/syslog'
+    - ' >/var/log/syslog'
+    - ' >| /var/log/syslog'
+    - ': > /var/log/syslog'
+    - :> /var/log/syslog
+    - :>/var/log/syslog
+    - '>|/var/log/syslog'
+  condition: (selection_file and 1 of selection_command_*) or 1 of selection_unique_*

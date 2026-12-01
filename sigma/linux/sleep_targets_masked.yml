@@ -1,0 +1,21 @@
+title: Suspend or hibernate targets masked with systemctl
+description: systemctl mask on suspend, hibernate or hybrid-sleep targets keeps the machine awake, as
+  cryptominers and long-running implants do. Servers are often set up this way on purpose, hence medium
+  instead of upstream's high. Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.persistence
+- attack.t1653
+- synthaea.coverage.persistence
+level: medium
+falsepositives:
+- Server provisioning that disables sleep on hosts that must stay up.
+detection:
+  selection_systemctl:
+    Image|endswith: /systemctl
+    CommandLine|contains: ' mask'
+  selection_power_options:
+    CommandLine|contains:
+    - suspend.target
+    - hibernate.target
+    - hybrid-sleep.target
+  condition: all of selection_*

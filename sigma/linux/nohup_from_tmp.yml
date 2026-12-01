@@ -1,0 +1,15 @@
+title: nohup running a program from /tmp
+description: nohup keeps a program from /tmp running after the session ends, as a dropped implant is started.
+  Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- Installers that start a helper from /tmp in the background.
+detection:
+  selection:
+    Image|endswith: /nohup
+    CommandLine|contains: /tmp/
+  condition: selection

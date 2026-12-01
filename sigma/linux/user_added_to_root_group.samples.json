@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/usermod",
+    "cmdline": "usermod -aG root"
+  },
+  "non_matching": {
+    "image": "/usr/sbin/usermod",
+    "cmdline": "usermod -aG docker alice",
+    "note": "Near miss: another group; the boundary is root or sudoers."
+  }
+}

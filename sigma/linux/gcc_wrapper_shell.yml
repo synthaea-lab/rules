@@ -1,0 +1,25 @@
+title: Shell spawned through gcc -wrapper
+description: 'gcc (c89, c99) given -wrapper with a shell: gcc runs the wrapper for each subprocess, which
+  is the GTFOBins escape for an allowed compiler. Adapted from SigmaHQ (DRL 1.1), detection unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: high
+falsepositives:
+- Debugging a toolchain with a shell as -wrapper; rare outside compiler development.
+detection:
+  selection_img:
+    Image|endswith:
+    - /c89
+    - /c99
+    - /gcc
+    CommandLine|contains: -wrapper
+  selection_cli:
+    CommandLine|contains:
+    - /bin/bash,-s
+    - /bin/dash,-s
+    - /bin/fish,-s
+    - /bin/sh,-s
+    - /bin/zsh,-s
+  condition: all of selection_*

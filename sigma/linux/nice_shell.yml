@@ -1,0 +1,21 @@
+title: Shell started under nice
+description: 'nice whose command line ends with a shell path: the GTFOBins escape for an allowed nice.
+  A shell given a script to run ends with the script, not the shell, and is outside this rule. Adapted
+  from SigmaHQ (DRL 1.1), detection unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: high
+falsepositives:
+- An administrator starting an interactive shell at lower priority.
+detection:
+  selection:
+    Image|endswith: /nice
+    CommandLine|endswith:
+    - /bin/bash
+    - /bin/dash
+    - /bin/fish
+    - /bin/sh
+    - /bin/zsh
+  condition: selection

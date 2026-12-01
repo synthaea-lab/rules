@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/sudo",
+    "cmdline": "sudo execve_hijack"
+  },
+  "non_matching": {
+    "image": "/usr/bin/sudo",
+    "cmdline": "sudo systemctl restart nginx",
+    "note": "Near miss: sudo running something else; the boundary is execve_hijack."
+  }
+}

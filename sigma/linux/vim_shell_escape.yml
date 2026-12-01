@@ -1,0 +1,38 @@
+title: Shell spawned from vim's command line
+description: 'vim (vi, rvim, vimdiff) told by -c or --cmd to run a shell, a :! command, :lua or :py: the
+  GTFOBins escape for an allowed editor. sudo_vim_shell_escape covers the sudo case. Adapted from SigmaHQ
+  (DRL 1.1), detection unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: high
+falsepositives:
+- Editor automation that runs an external command through -c ':!...'.
+detection:
+  selection_img:
+    Image|endswith:
+    - /rvim
+    - /vi
+    - /vim
+    - /vimdiff
+    CommandLine|contains:
+    - ' --cmd '
+    - ' -c'
+  selection_cli:
+    CommandLine|contains:
+    - :!/
+    - :!$
+    - :!..
+    - ':lua '
+    - ':py '
+    - :shell
+    - /bin/bash
+    - /bin/dash
+    - /bin/fish
+    - /bin/sh
+    - /bin/csh
+    - /bin/ksh
+    - /bin/zsh
+    - /bin/tmux
+  condition: all of selection_*

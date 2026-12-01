@@ -1,0 +1,27 @@
+title: Java process starting a shell, downloader or Python
+description: A child of java whose command line names a shell, curl, wget or python, as a Log4Shell or
+  deserialization exploit does. Build servers and Java services start shells too, hence medium instead
+  of upstream's high. Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.initial_access
+- attack.t1190
+- attack.t1059.004
+- synthaea.coverage.initial_access
+level: medium
+falsepositives:
+- Jenkins, Gradle, Maven and Java services that start shells or scripts.
+detection:
+  selection:
+    ParentImage|endswith: /java
+    CommandLine|contains:
+    - /bin/sh
+    - bash
+    - dash
+    - ksh
+    - zsh
+    - csh
+    - fish
+    - curl
+    - wget
+    - python
+  condition: selection

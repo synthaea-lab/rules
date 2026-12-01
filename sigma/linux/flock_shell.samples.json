@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/flock",
+    "cmdline": "flock  -u  /bin/bash"
+  },
+  "non_matching": {
+    "image": "/usr/bin/flock",
+    "cmdline": "flock -n /run/lock/job.lock make",
+    "note": "Near miss: flock serialising a job without -u or a shell; the boundary is -u plus a shell path."
+  }
+}

@@ -1,0 +1,27 @@
+title: TruffleHog credential scan
+description: 'TruffleHog runs, or a scanner asks for verified results only against a code or collaboration
+  platform: credential hunting, also done by attackers on a host. Adapted from SigmaHQ (DRL 1.1).'
+tags:
+- attack.credential_access
+- attack.t1552.001
+- synthaea.coverage.credential_access
+level: medium
+falsepositives:
+- Security teams and developers scanning their own repositories (upstream note).
+detection:
+  selection_img:
+    Image|endswith: /trufflehog
+  selection_cli_platform:
+    CommandLine|contains:
+    - ' docker --image '
+    - ' Git '
+    - ' GitHub '
+    - ' Jira '
+    - ' Slack '
+    - ' Confluence '
+    - ' SharePoint '
+    - ' s3 '
+    - ' gcs '
+  selection_cli_verified:
+    CommandLine|contains: ' --results=verified'
+  condition: selection_img or all of selection_cli_*

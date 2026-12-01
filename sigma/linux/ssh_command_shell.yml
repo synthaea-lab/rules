@@ -1,0 +1,28 @@
+title: Shell spawned through an ssh ProxyCommand or LocalCommand
+description: 'ssh with an empty ProxyCommand, PermitLocalCommand=yes or a localhost target, together with
+  a shell path: the GTFOBins escapes for an allowed ssh. ssh to localhost running a shell also occurs
+  in CI and tests, hence medium. Adapted from SigmaHQ (DRL 1.1), detection unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- CI or test jobs that ssh to localhost and run a shell there.
+detection:
+  selection_img:
+    Image|endswith: /ssh
+    CommandLine|contains:
+    - ProxyCommand=;
+    - permitlocalcommand=yes
+    - localhost
+  selection_cli:
+    CommandLine|contains:
+    - /bin/bash
+    - /bin/dash
+    - /bin/fish
+    - /bin/sh
+    - /bin/zsh
+    - sh 0<&2 1>&2
+    - sh 1>&2 0<&2
+  condition: all of selection_*

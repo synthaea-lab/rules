@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/bpftrace",
+    "cmdline": "bpftrace --unsafe"
+  },
+  "non_matching": {
+    "image": "/usr/bin/bpftrace",
+    "cmdline": "bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'",
+    "note": "Near miss: bpftrace without --unsafe."
+  }
+}

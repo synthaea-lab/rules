@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/crackmapexec",
+    "cmdline": "crackmapexec "
+  },
+  "non_matching": {
+    "image": "/usr/bin/nmap",
+    "cmdline": "nmap -sV 10.0.0.5",
+    "note": "Near miss: a scanner not in the list; the boundary is the listed file names."
+  }
+}

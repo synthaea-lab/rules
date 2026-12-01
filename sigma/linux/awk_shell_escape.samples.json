@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/awk",
+    "cmdline": "awk BEGIN {system /bin/bash"
+  },
+  "non_matching": {
+    "image": "/usr/bin/awk",
+    "cmdline": "awk 'BEGIN {system(\"date\")}'",
+    "note": "Near miss: system() in BEGIN running a command, not a shell path; the boundary is the shell binary."
+  }
+}

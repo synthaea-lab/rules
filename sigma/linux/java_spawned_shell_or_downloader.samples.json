@@ -1,0 +1,13 @@
+{
+  "matching": {
+    "image": "/usr/bin/sh",
+    "cmdline": "sh /bin/sh",
+    "parentimage": "/usr/bin/java"
+  },
+  "non_matching": {
+    "image": "/usr/bin/git",
+    "parentimage": "/usr/bin/java",
+    "cmdline": "git rev-parse HEAD",
+    "note": "Near miss: java starting git; the boundary is a shell, downloader or python."
+  }
+}

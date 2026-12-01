@@ -1,0 +1,37 @@
+title: Shell given to rsync as its remote shell
+description: 'rsync -e naming a shell instead of ssh: rsync runs it, which is the GTFOBins escape for
+  an allowed rsync. The usual -e ssh and -e ''ssh -p N'' do not match. Adapted from SigmaHQ (DRL 1.1),
+  detection unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: high
+falsepositives:
+- 'Wrappers that pass a shell script as rsync''s remote shell (upstream: "legitimate cases in which rsync
+  is used to execute a shell").'
+detection:
+  selection_img:
+    Image|endswith:
+    - /rsync
+    - /rsyncd
+    CommandLine|contains: ' -e '
+  selection_cli:
+    CommandLine|contains:
+    - '/ash '
+    - '/bash '
+    - '/dash '
+    - '/csh '
+    - '/sh '
+    - '/zsh '
+    - '/tcsh '
+    - '/ksh '
+    - '''ash '
+    - '''bash '
+    - '''dash '
+    - '''csh '
+    - '''sh '
+    - '''zsh '
+    - '''tcsh '
+    - '''ksh '
+  condition: all of selection_*

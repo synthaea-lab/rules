@@ -1,0 +1,22 @@
+title: UFW firewall disabled or stopped
+description: 'ufw disable, or ufw-init stop, force-stop or flush: the host firewall stops filtering. Adapted
+  from SigmaHQ (DRL 1.1).'
+tags:
+- attack.defense_evasion
+- attack.t1562.004
+- synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+- Administrators disabling the firewall during maintenance.
+detection:
+  selection_ufw_init:
+    Image|endswith: /ufw-init
+    CommandLine|contains:
+    - ' force-stop'
+    - ' stop'
+    - ' flush'
+  selection_ufw_disable:
+    CommandLine|contains|all:
+    - 'ufw '
+    - disable
+  condition: 1 of selection_*

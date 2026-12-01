@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/systemctl",
+    "cmdline": "systemctl firewalld stop"
+  },
+  "non_matching": {
+    "image": "/usr/bin/systemctl",
+    "cmdline": "systemctl status firewalld",
+    "note": "Near miss: querying firewalld; the boundary is stop or disable."
+  }
+}

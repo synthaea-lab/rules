@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/sudo",
+    "cmdline": "sudo  tc   enp0s3   qdisc "
+  },
+  "non_matching": {
+    "image": "/usr/bin/sudo",
+    "cmdline": "sudo tc qdisc show dev eth0",
+    "note": "Near miss: tc on another interface; the boundary is the installer's enp0s3 commands."
+  }
+}

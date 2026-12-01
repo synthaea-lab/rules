@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/ssh",
+    "cmdline": "ssh ProxyCommand=; /bin/bash"
+  },
+  "non_matching": {
+    "image": "/usr/bin/ssh",
+    "cmdline": "ssh -o ProxyCommand=none backup uptime",
+    "note": "Near miss: a ProxyCommand option without the empty command or a shell; the boundary is the shell path."
+  }
+}

@@ -1,0 +1,26 @@
+title: Shell history read with cat, head, tail or more
+description: 'cat, head, tail or more on a .bash_history or .zsh_history file: credentials typed on a
+  command line, and what the users did, read by an intruder. Adapted from SigmaHQ (DRL 1.1).'
+tags:
+- attack.credential_access
+- attack.t1552.003
+- synthaea.coverage.credential_access
+level: medium
+falsepositives:
+- Administrators reviewing a user's history during an investigation.
+detection:
+  selection:
+    Image|endswith:
+    - /cat
+    - /head
+    - /tail
+    - /more
+  selection_history:
+  - CommandLine|contains:
+    - /.bash_history
+    - /.zsh_history
+  - CommandLine|endswith:
+    - _history
+    - .history
+    - zhistory
+  condition: all of selection*

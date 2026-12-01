@@ -1,0 +1,19 @@
+title: Shell spawned through an apt Pre-Invoke hook
+description: apt or apt-get given an APT::Update::Pre-Invoke hook on its command line. The hook runs as
+  the user apt runs as, root under sudo, so a sudo rule that allows apt hands out a root shell (GTFOBins).
+  Hooks set in /etc/apt/apt.conf.d are not on the command line and are outside this rule. Adapted from
+  SigmaHQ (DRL 1.1), detection unchanged.
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- An administrator testing an update hook from the command line.
+detection:
+  selection:
+    Image|endswith:
+    - /apt
+    - /apt-get
+    CommandLine|contains: APT::Update::Pre-Invoke::=
+  condition: selection

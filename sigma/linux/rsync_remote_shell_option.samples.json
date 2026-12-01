@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/rsync",
+    "cmdline": "rsync  -e  /ash "
+  },
+  "non_matching": {
+    "image": "/usr/bin/rsync",
+    "cmdline": "rsync -az -e ssh src/ backup:/srv/src/",
+    "note": "Near miss: -e ssh, the ordinary remote shell; the boundary is a shell named after -e."
+  }
+}

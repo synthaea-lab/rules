@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/systemctl",
+    "cmdline": "systemctl  mask suspend.target"
+  },
+  "non_matching": {
+    "image": "/usr/bin/systemctl",
+    "cmdline": "systemctl mask --now bluetooth.service",
+    "note": "Near miss: masking another unit; the boundary is a sleep target."
+  }
+}

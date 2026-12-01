@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/nice",
+    "cmdline": "nice /bin/bash"
+  },
+  "non_matching": {
+    "image": "/usr/bin/nice",
+    "cmdline": "nice -n 10 make -j4",
+    "note": "Near miss: nice running a build; the boundary is a command line ending in a shell."
+  }
+}

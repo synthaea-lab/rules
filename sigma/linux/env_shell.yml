@@ -1,0 +1,22 @@
+title: Shell started through env
+description: 'env given a shell path to run: the GTFOBins escape for an allowed env. A shebang such as
+  #!/usr/bin/env bash names the shell without its path and is outside this rule. Adapted from SigmaHQ
+  (DRL 1.1), detection unchanged.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- Scripts that start a shell with a cleaned environment (env -i /bin/bash ...).
+- GitHub Enterprise operations such as ghe-backup (upstream note).
+detection:
+  selection:
+    Image|endswith: /env
+    CommandLine|contains:
+    - /bin/bash
+    - /bin/dash
+    - /bin/fish
+    - /bin/sh
+    - /bin/zsh
+  condition: selection

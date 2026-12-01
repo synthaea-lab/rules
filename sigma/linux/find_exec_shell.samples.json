@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/find",
+    "cmdline": "find  .  -exec /bin/bash"
+  },
+  "non_matching": {
+    "image": "/usr/bin/find",
+    "cmdline": "find . -name '*.log' -exec rm {} ;",
+    "note": "Near miss: -exec running rm, not a shell; the boundary is the shell path."
+  }
+}

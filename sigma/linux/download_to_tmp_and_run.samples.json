@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/sh",
+    "cmdline": "sh /curl /tmp/ sh -c"
+  },
+  "non_matching": {
+    "image": "/usr/bin/sh",
+    "cmdline": "sh -c /usr/bin/curl -fsSL https://example.org/tool.tar.gz -o /opt/tool.tar.gz",
+    "note": "Near miss: the same one-liner writing outside /tmp and /dev/shm; the boundary is the staging directory."
+  }
+}

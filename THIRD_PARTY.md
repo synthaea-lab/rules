@@ -48,5 +48,44 @@ rule file and its Sigma `id`, and the upstream author(s). The source link for ev
 | `sigma/linux/history_file_deleted.yml` | `linux/process_creation/proc_creation_lnx_susp_history_delete.yml` | `1182f3b3-e716-4efa-99ab-d2685d04360f` | Florian Roth (Nextron Systems) |
 | `sigma/linux/shell_pipe_to_shell.yml` | `linux/process_creation/proc_creation_lnx_susp_pipe_shell.yml` | `880973f3-9708-491c-a77b-2a35a1921158` | Florian Roth (Nextron Systems) |
 | `sigma/linux/touch_timestomp_service.yml` | `linux/process_creation/proc_creation_lnx_touch_susp.yml` | `31545105-3444-4584-bebf-c466353230d2` | Joseliyo Sanchez (@Joseliyo_Jstnk) |
+| `sigma/linux/apt_hook_shell.yml` | `linux/process_creation/proc_creation_lnx_apt_shell_execution.yml` | `bb382fd5-b454-47ea-a264-1828e4c766d6` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/awk_shell_escape.yml` | `linux/process_creation/proc_creation_lnx_awk_shell_spawn.yml` | `8c1a5675-cb85-452f-a298-b01b22a51856` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/capsh_shell.yml` | `linux/process_creation/proc_creation_lnx_capsh_shell_invocation.yml` | `db1ac3be-f606-4e3a-89e0-9607cbe6b98a` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/env_shell.yml` | `linux/process_creation/proc_creation_lnx_env_shell_invocation.yml` | `bed978f8-7f3a-432b-82c5-9286a9b3031a` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/find_exec_shell.yml` | `linux/process_creation/proc_creation_lnx_find_shell_execution.yml` | `6adfbf8f-52be-4444-9bac-81b539624146` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/flock_shell.yml` | `linux/process_creation/proc_creation_lnx_flock_shell_execution.yml` | `4b09c71e-4269-4111-9cdd-107d8867f0cc` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/gcc_wrapper_shell.yml` | `linux/process_creation/proc_creation_lnx_gcc_shell_execution.yml` | `9b5de532-a757-4d70-946c-1f3e44f48b4d` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/nice_shell.yml` | `linux/process_creation/proc_creation_lnx_nice_shell_execution.yml` | `093d68c7-762a-42f4-9f46-95e79142571a` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/rsync_remote_shell_option.yml` | `linux/process_creation/proc_creation_lnx_rsync_shell_execution.yml` | `e2326866-609f-4015-aea9-7ec634e8aa04` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.), Florian Roth |
+| `sigma/linux/rsync_spawned_shell.yml` | `linux/process_creation/proc_creation_lnx_rsync_shell_spawn.yml` | `297241f3-8108-4b3a-8c15-2dda9f844594` | Florian Roth |
+| `sigma/linux/ssh_command_shell.yml` | `linux/process_creation/proc_creation_lnx_ssh_shell_execution.yml` | `8737b7f6-8df3-4bb7-b1da-06019b99b687` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/vim_shell_escape.yml` | `linux/process_creation/proc_creation_lnx_vim_shell_execution.yml` | `7ab8f73a-fcff-428b-84aa-6a5ff7877dea` | Nasreddine Bencherchali (Nextron Systems), Luc Génaux |
+| `sigma/linux/syslog_cleared.yml` | `linux/process_creation/proc_creation_lnx_clear_syslog.yml` | `3fcc9b35-39e4-44c0-a2ad-9e82b6902b31` | Max Altgelt (Nextron Systems), Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research), MSTIC |
+| `sigma/linux/chattr_immutable_removed.yml` | `linux/process_creation/proc_creation_lnx_chattr_immutable_removal.yml` | `34979410-e4b5-4e5d-8cfb-389fdff05c12` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/ufw_disabled.yml` | `linux/process_creation/proc_creation_lnx_disable_ufw.yml` | `84c9e83c-599a-458a-a0cb-0ecce44e807a` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/security_tools_disabled.yml` | `linux/process_creation/proc_creation_lnx_security_tools_disabling.yml` | `e3a8a052-111f-4606-9aee-f28ebeb76776` | Ömer Günal, Alejandro Ortuno, oscd.community |
+| `sigma/linux/kaspersky_stopped.yml` | `linux/process_creation/proc_creation_lnx_av_kaspersky_av_disabled.yml` | `36388120-b3f1-4ce9-b50b-280d9a7f4c04` | Milad Cheraghi |
+| `sigma/linux/sleep_targets_masked.yml` | `linux/process_creation/proc_creation_lnx_systemctl_mask_power_settings.yml` | `c172b7b5-f3a1-4af2-90b7-822c63df86cb` | Milad Cheraghi, Nasreddine Bencherchali |
+| `sigma/linux/proc_mounted_hidepid.yml` | `linux/process_creation/proc_creation_lnx_mount_hidepid.yml` | `ec52985a-d024-41e3-8ff6-14169039a0b3` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/crypto_miner_arguments.yml` | `linux/process_creation/proc_creation_lnx_crypto_mining.yml` | `9069ea3c-b213-4c52-be13-86506a227ab1` | Florian Roth (Nextron Systems) |
+| `sigma/linux/offensive_tool_executed.yml` | `linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml` | `a015e032-146d-4717-8944-7a1884122111` | Nasreddine Bencherchali (Nextron Systems), Georg Lauenstein (sure[secure]) |
+| `sigma/linux/user_added_to_root_group.yml` | `linux/process_creation/proc_creation_lnx_usermod_susp_group.yml` | `6a50f16c-3b7b-42d1-b081-0fdd3ba70a73` | TuanLe (GTSC) |
+| `sigma/linux/bpftrace_unsafe.yml` | `linux/process_creation/proc_creation_lnx_bpftrace_unsafe_option_usage.yml` | `f8341cb2-ee25-43fa-a975-d8a5a9714b39` | Andreas Hunkeler (@Karneades) |
+| `sigma/linux/base64_shebang_in_cli.yml` | `linux/process_creation/proc_creation_lnx_base64_shebang_cli.yml` | `fe2f9663-41cb-47e2-b954-8a228f3b9dff` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/download_to_tmp_and_run.yml` | `linux/process_creation/proc_creation_lnx_curl_wget_exec_tmp.yml` | `a2d9e2f3-0f43-4c7a-bcd9-9acfc0d723aa` | Aayush Gupta |
+| `sigma/linux/gobrat_payload_discovery.yml` | `linux/process_creation/proc_creation_lnx_malware_gobrat_grep_payload_discovery.yml` | `e34cfa0c-0a50-4210-9cb3-5632d08eb041` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/nohup_from_tmp.yml` | `linux/process_creation/proc_creation_lnx_nohup_susp_execution.yml` | `457df417-8b9d-4912-85f3-9dbda39c3645` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/trufflehog_scan.yml` | `linux/process_creation/proc_creation_lnx_pua_trufflehog.yml` | `d7a650c4-226c-451e-948f-cc490db506aa` | Swachchhanda Shrawan Poudel (Nextron Systems) |
+| `sigma/linux/python_base64_one_liner.yml` | `linux/process_creation/proc_creation_lnx_python_base64_encoded_execution.yml` | `55e862a8-dd9c-4651-807a-f21fcad56716` | Hugh Ryan (HueCodes), Swachchhanda Shrawan Poudel (Nextron Systems) |
+| `sigma/linux/python_pty_spawn.yml` | `linux/process_creation/proc_creation_lnx_python_pty_spawn.yml` | `c4042d54-110d-45dd-a0e1-05c47822c937` | Nextron Systems |
+| `sigma/linux/python_os_system_shell.yml` | `linux/process_creation/proc_creation_lnx_python_shell_os_system.yml` | `2d2f44ff-4611-4778-a8fc-323a0e9850cc` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/ssm_agent_reregistered.yml` | `linux/process_creation/proc_creation_lnx_ssm_agent_abuse.yml` | `f9b3edc5-3322-4fc7-8aa3-245d646cc4b7` | Muhammad Faisal |
+| `sigma/linux/exploit_repo_cloned.yml` | `linux/process_creation/proc_creation_lnx_susp_git_clone.yml` | `cfec9d29-64ec-4a0f-9ffe-0fdb856d5446` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/shell_history_read.yml` | `linux/process_creation/proc_creation_lnx_susp_history_recon.yml` | `d7821ff1-4527-4e33-9f84-d0d57fa2fb66` | Florian Roth (Nextron Systems) |
+| `sigma/linux/java_spawned_shell_or_downloader.yml` | `linux/process_creation/proc_creation_lnx_susp_java_children.yml` | `d292e0af-9a18-420c-9525-ec0ac3936892` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/suid_or_htpasswd_search.yml` | `linux/process_creation/proc_creation_lnx_susp_recon_indicators.yml` | `0cf7a157-8879-41a2-8f55-388dd23746b7` | Florian Roth (Nextron Systems) |
+| `sigma/linux/node_spawned_credential_scanner.yml` | `linux/process_creation/proc_creation_lnx_susp_script_interpretor_spawn_credential_scanner.yml` | `f0025a69-e1b7-4dda-a53c-db21fa2d4071` | Swachchhanda Shrawan Poudel (Nextron Systems) |
+| `sigma/linux/triple_cross_tc_install.yml` | `linux/process_creation/proc_creation_lnx_triple_cross_rootkit_install.yml` | `22236d75-d5a0-4287-bf06-c93b1770860f` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/triple_cross_execve_hijack.yml` | `linux/process_creation/proc_creation_lnx_triple_cross_rootkit_execve_hijack.yml` | `0326c3c8-7803-4a0f-8c5c-368f747f7c3e` | Nasreddine Bencherchali (Nextron Systems) |
 
 When adding or removing an imported rule, update this table in the same pull request.

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/nohup",
+    "cmdline": "nohup /tmp/"
+  },
+  "non_matching": {
+    "image": "/usr/bin/nohup",
+    "cmdline": "nohup ./server --port 8080",
+    "note": "Near miss: nohup outside /tmp; the boundary is /tmp in the command line."
+  }
+}

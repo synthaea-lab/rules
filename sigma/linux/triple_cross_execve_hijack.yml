@@ -1,0 +1,15 @@
+title: Triple Cross rootkit execve_hijack started
+description: sudo running execve_hijack, the Triple Cross rootkit's userspace component. Adapted from
+  SigmaHQ (DRL 1.1).
+tags:
+- attack.defense_evasion
+- attack.t1014
+- synthaea.coverage.defense_evasion
+level: high
+falsepositives:
+- A lab reproducing Triple Cross.
+detection:
+  selection:
+    Image|endswith: /sudo
+    CommandLine|contains: execve_hijack
+  condition: selection

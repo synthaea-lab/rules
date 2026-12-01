@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/sbin/ufw",
+    "cmdline": "ufw ufw  disable"
+  },
+  "non_matching": {
+    "image": "/usr/sbin/ufw",
+    "cmdline": "ufw status verbose",
+    "note": "Near miss: reading the firewall state; the boundary is disable/stop/flush."
+  }
+}
