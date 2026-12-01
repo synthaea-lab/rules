@@ -17,6 +17,7 @@ a rule.
 | --- | --- | --- | --- | --- |
 | [`apt_hook_shell`](../sigma/linux/apt_hook_shell.yml) | Shell spawned through an apt Pre-Invoke hook | medium | T1059.004 | no |
 | [`audit_collection_disabled`](../sigma/linux/audit_collection_disabled.yml) | Linux audit collection explicitly disabled with auditctl | medium | T1562.001 | no |
+| [`audit_rules_deleted`](../sigma/linux/audit_rules_deleted.yml) | Every Linux audit rule deleted with auditctl -D | high | T1562.001 | no |
 | [`audit_service_masked_now`](../sigma/linux/audit_service_masked_now.yml) | Linux audit daemon masked and stopped immediately | medium | T1562.001 | no |
 | [`awk_shell_escape`](../sigma/linux/awk_shell_escape.yml) | Shell spawned from awk's system() in a BEGIN block | high | T1059.004 | no |
 | [`base64_pipe_shell`](../sigma/linux/base64_pipe_shell.yml) | Base64-encoded command piped to a shell | high | T1059.004, T1027 | no |

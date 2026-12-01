@@ -1,0 +1,21 @@
+title: Every Linux audit rule deleted with auditctl -D
+description: >
+  Detects auditctl receiving -D, which deletes every loaded audit rule and
+  watch: auditing stays enabled but records nothing an attacker would trip.
+  The case-sensitive `re` keeps it apart from other auditctl flags. Reloading
+  the rules files (augenrules, auditctl -R) is outside this rule even though
+  those files usually start with -D, because the flag is then read from the
+  file, not the command line. Adapted from SigmaHQ (DRL 1.1).
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+  - synthaea.coverage.defense_evasion
+level: high
+falsepositives:
+  - An administrator clearing the rules by hand while rewriting the audit
+    policy, outside augenrules. Investigate every occurrence.
+detection:
+  selection:
+    Image|endswith: '/auditctl'
+    CommandLine|re: '(^|\s)-D(\s|$)'
+  condition: selection

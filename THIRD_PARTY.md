@@ -60,6 +60,7 @@ rule file and its Sigma `id`, and the upstream author(s). The source link for ev
 | `sigma/linux/rsync_spawned_shell.yml` | `linux/process_creation/proc_creation_lnx_rsync_shell_spawn.yml` | `297241f3-8108-4b3a-8c15-2dda9f844594` | Florian Roth |
 | `sigma/linux/ssh_command_shell.yml` | `linux/process_creation/proc_creation_lnx_ssh_shell_execution.yml` | `8737b7f6-8df3-4bb7-b1da-06019b99b687` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
 | `sigma/linux/vim_shell_escape.yml` | `linux/process_creation/proc_creation_lnx_vim_shell_execution.yml` | `7ab8f73a-fcff-428b-84aa-6a5ff7877dea` | Nasreddine Bencherchali (Nextron Systems), Luc Génaux |
+| `sigma/linux/audit_rules_deleted.yml` | `linux/process_creation/proc_creation_lnx_auditctl_clear_rules.yml` | `bed26dea-4525-47f4-b24a-76e30e44ffb0` | Mohamed LAKRI |
 | `sigma/linux/syslog_cleared.yml` | `linux/process_creation/proc_creation_lnx_clear_syslog.yml` | `3fcc9b35-39e4-44c0-a2ad-9e82b6902b31` | Max Altgelt (Nextron Systems), Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research), MSTIC |
 | `sigma/linux/chattr_immutable_removed.yml` | `linux/process_creation/proc_creation_lnx_chattr_immutable_removal.yml` | `34979410-e4b5-4e5d-8cfb-389fdff05c12` | Nasreddine Bencherchali (Nextron Systems) |
 | `sigma/linux/ufw_disabled.yml` | `linux/process_creation/proc_creation_lnx_disable_ufw.yml` | `84c9e83c-599a-458a-a0cb-0ecce44e807a` | Joseliyo Sanchez, @Joseliyo_Jstnk |
