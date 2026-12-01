@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "C:\\Windows\\System32\\wevtutil.exe",
+    "cmdline": "wevtutil.exe cl Security"
+  },
+  "non_matching": {
+    "image": "C:\\Windows\\System32\\wevtutil.exe",
+    "cmdline": "wevtutil.exe qe System /c:1 /rd:true /f:text",
+    "note": "Near miss: querying a log with 'qe' reads the same binary the rule keys on, but is not a clear verb; the boundary is ' cl '/'clear-log', not wevtutil itself."
+  }
+}

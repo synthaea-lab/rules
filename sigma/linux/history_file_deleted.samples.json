@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/rm",
+    "cmdline": "rm -f /home/labuser/.bash_history"
+  },
+  "non_matching": {
+    "image": "/usr/bin/rm",
+    "cmdline": "rm -f /home/labuser/.bashrc",
+    "note": "Near miss: deleting an ordinary dotfile uses the same binary but not a history file; the boundary is the history-file target, not rm itself."
+  }
+}

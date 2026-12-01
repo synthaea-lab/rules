@@ -1,0 +1,32 @@
+title: Windows event log cleared from the command line
+description: >
+  Detects wevtutil, PowerShell or wmic clearing a Windows event log, an
+  anti-forensic step that erases recorded activity. Keys on the clear verbs
+  (wevtutil ' cl '/'clear-log', PowerShell 'Clear-EventLog'/'Clear-WinEvent',
+  wmic 'ClearEventLog'); querying, exporting or resizing a log is outside this
+  rule. Adapted from SigmaHQ (DRL 1.1): OriginalFileName selectors dropped, and
+  the technique corrected to T1070.001 (the upstream tag is malformed).
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
+  - synthaea.coverage.defense_evasion
+level: high
+falsepositives:
+  - Administrators or maintenance scripts clearing logs after an approved
+    rebuild or troubleshooting session.
+detection:
+  selection_wevtutil:
+    Image|endswith: '\wevtutil.exe'
+    CommandLine|contains:
+      - ' cl '
+      - 'clear-log'
+  selection_scripted:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wmic.exe'
+    CommandLine|contains:
+      - 'clear-eventlog'
+      - 'clear-winevent'
+      - 'cleareventlog'
+  condition: 1 of selection_*

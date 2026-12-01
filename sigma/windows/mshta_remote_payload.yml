@@ -1,0 +1,22 @@
+title: Mshta executes a remotely hosted payload
+description: >
+  Detects mshta.exe launched with a URL argument, the signed-binary proxy
+  execution of a remote .hta. Keys on an http/https/ftp scheme on the command
+  line; running a local .hta path is outside this rule. Adapted from SigmaHQ
+  (DRL 1.1); OriginalFileName selector dropped.
+tags:
+  - attack.defense_evasion
+  - attack.t1218.005
+  - synthaea.coverage.defense_evasion
+level: high
+falsepositives:
+  - Rare legacy enterprise applications that deliver an HTA from an internal web
+    server.
+detection:
+  selection:
+    Image|endswith: '\mshta.exe'
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+      - 'ftp://'
+  condition: selection

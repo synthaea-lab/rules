@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/touch",
+    "cmdline": "touch -r /bin/ls /etc/systemd/system/evil.service"
+  },
+  "non_matching": {
+    "image": "/usr/bin/touch",
+    "cmdline": "touch /etc/systemd/system/evil.service",
+    "note": "Near miss: creating a unit file without a timestamp flag touches the same target but performs no timestomp; the boundary is the -t/-r/-d flag, not the .service target."
+  }
+}

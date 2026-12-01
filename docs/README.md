@@ -63,8 +63,13 @@ Three choices shape everything in this repository:
 - [Testing and validation](testing.md): the content suites, what each test asserts, local setup,
   and the checks a pull request goes through.
 - [Rule catalog](catalog.md): every shipped rule with its platform, level and ATT&CK techniques.
+- [Public rule registries](third-party-registries.md): the license survey of the public rule sets
+  considered as import sources, and which may be redistributed here.
 - [Limits and roadmap](limits-and-roadmap.md): what the content and its engines do not cover
   today, and the planned work.
+
+Rules adapted from a third-party source retain their required attribution in
+[THIRD_PARTY.md](../THIRD_PARTY.md).
 
 ## Related documentation
 

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "C:\\Windows\\System32\\vssadmin.exe",
+    "cmdline": "vssadmin.exe delete shadows /all /quiet"
+  },
+  "non_matching": {
+    "image": "C:\\Windows\\System32\\vssadmin.exe",
+    "cmdline": "vssadmin.exe list shadows",
+    "note": "Near miss: enumerating shadow copies shares the 'shadow' keyword but not 'delete'; the rule's boundary is the deletion verb, not vssadmin itself."
+  }
+}

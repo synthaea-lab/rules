@@ -1,0 +1,28 @@
+title: Local firewall rules flushed with iptables
+description: >
+  Detects iptables or ip6tables flushing all rules, chains or counters
+  (-F/-X/-Z), which drops the host firewall and lets attacker traffic through.
+  Keys on the flush flags; adding, deleting or listing an individual rule is
+  outside this rule. Adapted and generalized from SigmaHQ (DRL 1.1): the
+  upstream rule additionally required a ufw-specific chain name, which this rule
+  drops so that any iptables flush is covered.
+tags:
+  - attack.defense_evasion
+  - attack.t1562.004
+  - synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+  - Network administrators or provisioning scripts rebuilding the firewall
+    ruleset from scratch.
+detection:
+  selection:
+    Image|endswith:
+      - '/iptables'
+      - '/ip6tables'
+      - '/iptables-legacy'
+      - '/ip6tables-legacy'
+    CommandLine|contains:
+      - ' -F'
+      - ' -X'
+      - ' -Z'
+  condition: selection

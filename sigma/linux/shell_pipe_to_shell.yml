@@ -1,0 +1,28 @@
+title: Shell one-liner piped into a second shell
+description: >
+  Detects a shell invocation (sh -c / bash -c) whose command fetches or decodes
+  something and pipes the result straight into another shell, a common dropper
+  and staging pattern. Keys on both the '-c' invocation and a '| sh'/'| bash'
+  pipe; a '-c' command that does not pipe into a shell is outside this rule, and
+  the base64-specific variant is covered by its own rule. Adapted from SigmaHQ
+  (DRL 1.1).
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - synthaea.coverage.initial_access_user_execution
+level: medium
+falsepositives:
+  - Deployment and configuration-management tooling that legitimately fetches a
+    script and pipes it to a shell.
+detection:
+  selection_shell:
+    CommandLine|contains:
+      - 'sh -c '
+      - 'bash -c '
+  selection_pipe:
+    CommandLine|contains:
+      - '| sh'
+      - '| bash'
+      - '|sh'
+      - '|bash'
+  condition: selection_shell and selection_pipe

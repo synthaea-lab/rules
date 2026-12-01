@@ -1,0 +1,20 @@
+title: Regsvr32 loads a DLL from a UNC share
+description: >
+  Detects regsvr32.exe registering a DLL from a UNC path, a signed-binary proxy
+  execution that fetches code from a remote share (Squiblydoo / Follina style).
+  Keys on a '\\' UNC prefix on the command line; registering a local DLL is
+  outside this rule. Adapted from SigmaHQ (DRL 1.1); OriginalFileName selector
+  dropped.
+tags:
+  - attack.defense_evasion
+  - attack.t1218.010
+  - synthaea.coverage.defense_evasion
+level: high
+falsepositives:
+  - Software deployment from a trusted file server that registers components by
+    UNC path.
+detection:
+  selection:
+    Image|endswith: '\regsvr32.exe'
+    CommandLine|contains: '\\'
+  condition: selection

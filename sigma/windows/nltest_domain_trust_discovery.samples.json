@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "C:\\Windows\\System32\\nltest.exe",
+    "cmdline": "nltest.exe /domain_trusts /all_trusts"
+  },
+  "non_matching": {
+    "image": "C:\\Windows\\System32\\nltest.exe",
+    "cmdline": "nltest.exe /sc_query:corp.local",
+    "note": "Near miss: a secure-channel query is the same binary but not a trust or DC enumeration; the boundary is the trust/dclist flags, not nltest itself."
+  }
+}
