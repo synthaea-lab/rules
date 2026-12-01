@@ -14,12 +14,13 @@ falsepositives:
   - Authorized penetration testing or red-team exercises using these exact patterns;
     otherwise none known.
 detection:
-  selection:
+  selection_devtcp:
     CommandLine|contains:
       - '/dev/tcp/'
-      - 'nc -e /bin/sh'
-      - 'nc -e /bin/bash'
-      - 'ncat -e /bin/sh'
-      - 'ncat -e /bin/bash'
       - 'socat exec'
-  condition: selection
+  # The tool's own name (nc, ncat, netcat, or Debian's nc.traditional, the one that takes -e)
+  # at the start of the command line or after a space or a `/`: a plain substring also
+  # matched `rsync -e /bin/sh`, whose transport option ends in the same characters.
+  selection_nc_exec:
+    CommandLine|re: '(^|[\s/])(nc|ncat|netcat|nc\.traditional) -e /bin/(sh|bash)'
+  condition: 1 of selection_*
