@@ -69,8 +69,8 @@ Every field is read from the process-creation event the sensors produce
 | `OriginalFileName`, `Company`, `Description`, `Product` | PE version strings | `windows/` rules only. In the running agent these are not populated yet when Sigma runs; see [Limits](limits-and-roadmap.md#sigma-engine). |
 
 Field names are case-insensitive. Any other field (`User`, `CurrentDirectory`, `Hashes`,
-`IntegrityLevel`) is refused at load, naming it. All matching is case-insensitive: the event value
-and the pattern are both lowercased.
+`IntegrityLevel`) is refused at load, naming it. Matching is case-insensitive, except with `re`:
+the event value and the pattern are both lowercased.
 
 ## Modifiers and values
 
@@ -81,7 +81,8 @@ and the pattern are both lowercased.
 | `Field\|contains: 'x'` | contains `x` |
 | `Field\|startswith: 'x'` | starts with `x` |
 | `Field\|endswith: 'x'` | ends with `x` |
-| `Field\|contains\|all: [a, b]` | contains every listed value (also with `startswith`, `endswith`) |
+| `Field\|contains\|all: [a, b]` | contains every listed value (also with `startswith`, `endswith`, `re`) |
+| `Field\|re: 'x'` | matches the regular expression `x` anywhere, case-sensitive |
 
 - A list of values is an OR; with `|all` it is an AND.
 - Without a modifier, `*` is allowed only at the start or the end of a value. A `*` inside a value
@@ -90,7 +91,12 @@ and the pattern are both lowercased.
   two characters `*.` literally. Use either a modifier or edge wildcards, not both.
 - Empty value lists are refused, and so is the same field and modifier written twice in one block
   with different capitalisation.
-- Not supported: `re`, `windash`, `base64`, `base64offset`, `cidr`, `fieldref`, `exists`, numeric
+- `re` reads the value as the sensor reported it, so `-O` is not `-o`. Its syntax is the Rust
+  `regex` crate's: no look-around and no backreferences, which are refused at load. The `i`, `m`
+  and `s` sub-modifiers are refused too. On Linux the command line is the argument vector joined
+  by single spaces, after the shell removed the quotes: a pattern that expects a quote or two
+  spaces between arguments will not match there.
+- Not supported: `windash`, `base64`, `base64offset`, `cidr`, `fieldref`, `exists`, numeric
   comparisons and every other modifier. They are refused at load.
 
 The same field may appear more than once in a block with different modifiers; the conditions are

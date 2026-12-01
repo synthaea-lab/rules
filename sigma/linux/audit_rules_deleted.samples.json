@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/sbin/auditctl",
+    "cmdline": "auditctl -D"
+  },
+  "non_matching": {
+    "image": "/usr/sbin/auditctl",
+    "cmdline": "auditctl -R /etc/audit/audit.rules",
+    "note": "augenrules --load reloads the rules files this way; their -D is read from the file."
+  }
+}
