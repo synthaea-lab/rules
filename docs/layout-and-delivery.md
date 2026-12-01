@@ -13,7 +13,7 @@ sigma/
 yara/
   webshell/   <rule>.yar                         web shell shapes
   lab/        <rule>.yar                         marker for benign lab payloads
-ioc/          <feed>.txt                         IOC feeds (none shipped yet)
+ioc/          <feed>.txt                         IOC feeds (hashes, IPs, domains)
 ```
 
 | Path | Format | Engine in the agent | Reference |
@@ -141,8 +141,11 @@ host while still passing as "loaded". That is why the content suites treat any s
 
 ## IOC feeds
 
-The repository has no `ioc/` directory yet. The format and the checks are in place so that a feed
-can be added without new tooling:
+The [`ioc/`](../ioc/) directory ships a small, durable set: [`lab.txt`](../ioc/lab.txt),
+non-routable indicators the benign attack scenarios connect to, and [`eicar.txt`](../ioc/eicar.txt),
+the public EICAR test-file hash. Bulk, fast-moving threat-intelligence feeds belong in the signed
+content-delivery pipeline, not in git. The format and the checks let a feed be added without new
+tooling:
 
 - one feed per file, `ioc/<feed>.txt`, the file stem being the feed name. The server's check
   requires a name of lowercase letters, digits, `.`, `_` and `-`;

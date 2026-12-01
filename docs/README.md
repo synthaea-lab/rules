@@ -28,8 +28,9 @@ flowchart LR
   language is a deliberately small, bounded subset of Sigma.
 - **YARA rules** (`yara/<category>/*.yar`) match the bytes of files written on the host and, on
   Linux, the executable anonymous memory of a process another detection points at.
-- **IOC feeds** (`ioc/*.txt`) are lists of SHA-256 hashes, IP addresses and domains. The
-  repository ships none yet, but its validation already covers the directory.
+- **IOC feeds** (`ioc/*.txt`) are lists of SHA-256 hashes, IP addresses and domains, matched on
+  the endpoint and reported, never acted on. The repository ships a small, lab-proven set; bulk
+  threat-intelligence feeds belong in the signed content-delivery pipeline, not in git.
 
 The agent judges events on the endpoint, without the network. A rule that loads here behaves the
 same on a host with no control plane. What the control plane adds is distribution: signed

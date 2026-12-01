@@ -1,0 +1,7 @@
+# The EICAR Standard Anti-Virus Test File — https://www.eicar.org/download-anti-malware-testfile/.
+# A harmless, freely distributable 68-byte ASCII string that every anti-virus product recognises
+# by agreement, created so detection can be tested without a real sample. It is not malware and
+# does nothing when run. It is listed here so an operator can prove the executed-image-hash path
+# with a sample that is safe on any machine: write the EICAR string to a file, run it, and the
+# agent raises a High IOC finding naming this feed. A match is reported, never acted on.
+sha256:275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f

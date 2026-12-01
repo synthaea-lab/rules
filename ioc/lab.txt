@@ -1,0 +1,7 @@
+# Lab indicators for Synthaea's own benign attack scenarios (the scenarios repository).
+# Nothing here is a real threat: the address is an RFC 5737 documentation range that never
+# routes, and the name is an RFC 2606 .example name that resolves nowhere. A scenario connects
+# to one of these so the on-device IOC path is proven end to end in the lab without a packet
+# ever reaching a real host. A match is reported, never acted on.
+ip:203.0.113.10
+domain:c2.lab.example
