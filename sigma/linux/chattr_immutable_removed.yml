@@ -1,0 +1,15 @@
+title: Immutable attribute removed with chattr -i
+description: chattr -i clears the immutable attribute, which an intruder removes from a protected file
+  (a key, a binary, a log) before changing it. Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.defense_evasion
+- attack.t1222.002
+- synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+- Administrators maintaining files they made immutable, such as backups or resolv.conf.
+detection:
+  selection:
+    Image|endswith: /chattr
+    CommandLine|contains: ' -i '
+  condition: selection

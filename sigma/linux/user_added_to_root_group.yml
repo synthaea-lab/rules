@@ -1,0 +1,17 @@
+title: User added to the root or sudoers group with usermod
+description: usermod -aG root or -aG sudoers gives an account root-equivalent rights. The usual sudo group
+  on Debian is named sudo and is outside this rule. Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.persistence
+- attack.t1098
+- synthaea.coverage.persistence
+level: medium
+falsepositives:
+- Administrators granting rights through a root or sudoers group.
+detection:
+  selection:
+    Image|endswith: /usermod
+    CommandLine|contains:
+    - -aG root
+    - -aG sudoers
+  condition: selection

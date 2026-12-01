@@ -60,5 +60,16 @@ rule file and its Sigma `id`, and the upstream author(s). The source link for ev
 | `sigma/linux/rsync_spawned_shell.yml` | `linux/process_creation/proc_creation_lnx_rsync_shell_spawn.yml` | `297241f3-8108-4b3a-8c15-2dda9f844594` | Florian Roth |
 | `sigma/linux/ssh_command_shell.yml` | `linux/process_creation/proc_creation_lnx_ssh_shell_execution.yml` | `8737b7f6-8df3-4bb7-b1da-06019b99b687` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
 | `sigma/linux/vim_shell_escape.yml` | `linux/process_creation/proc_creation_lnx_vim_shell_execution.yml` | `7ab8f73a-fcff-428b-84aa-6a5ff7877dea` | Nasreddine Bencherchali (Nextron Systems), Luc Génaux |
+| `sigma/linux/syslog_cleared.yml` | `linux/process_creation/proc_creation_lnx_clear_syslog.yml` | `3fcc9b35-39e4-44c0-a2ad-9e82b6902b31` | Max Altgelt (Nextron Systems), Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research), MSTIC |
+| `sigma/linux/chattr_immutable_removed.yml` | `linux/process_creation/proc_creation_lnx_chattr_immutable_removal.yml` | `34979410-e4b5-4e5d-8cfb-389fdff05c12` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/ufw_disabled.yml` | `linux/process_creation/proc_creation_lnx_disable_ufw.yml` | `84c9e83c-599a-458a-a0cb-0ecce44e807a` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/security_tools_disabled.yml` | `linux/process_creation/proc_creation_lnx_security_tools_disabling.yml` | `e3a8a052-111f-4606-9aee-f28ebeb76776` | Ömer Günal, Alejandro Ortuno, oscd.community |
+| `sigma/linux/kaspersky_stopped.yml` | `linux/process_creation/proc_creation_lnx_av_kaspersky_av_disabled.yml` | `36388120-b3f1-4ce9-b50b-280d9a7f4c04` | Milad Cheraghi |
+| `sigma/linux/sleep_targets_masked.yml` | `linux/process_creation/proc_creation_lnx_systemctl_mask_power_settings.yml` | `c172b7b5-f3a1-4af2-90b7-822c63df86cb` | Milad Cheraghi, Nasreddine Bencherchali |
+| `sigma/linux/proc_mounted_hidepid.yml` | `linux/process_creation/proc_creation_lnx_mount_hidepid.yml` | `ec52985a-d024-41e3-8ff6-14169039a0b3` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/crypto_miner_arguments.yml` | `linux/process_creation/proc_creation_lnx_crypto_mining.yml` | `9069ea3c-b213-4c52-be13-86506a227ab1` | Florian Roth (Nextron Systems) |
+| `sigma/linux/offensive_tool_executed.yml` | `linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml` | `a015e032-146d-4717-8944-7a1884122111` | Nasreddine Bencherchali (Nextron Systems), Georg Lauenstein (sure[secure]) |
+| `sigma/linux/user_added_to_root_group.yml` | `linux/process_creation/proc_creation_lnx_usermod_susp_group.yml` | `6a50f16c-3b7b-42d1-b081-0fdd3ba70a73` | TuanLe (GTSC) |
+| `sigma/linux/bpftrace_unsafe.yml` | `linux/process_creation/proc_creation_lnx_bpftrace_unsafe_option_usage.yml` | `f8341cb2-ee25-43fa-a975-d8a5a9714b39` | Andreas Hunkeler (@Karneades) |
 
 When adding or removing an imported rule, update this table in the same pull request.

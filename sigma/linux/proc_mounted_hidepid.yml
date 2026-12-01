@@ -1,0 +1,18 @@
+title: procfs mounted with hidepid=2
+description: mount -o with hidepid=2 hides other users' processes in /proc. It is a hardening option too,
+  which an intruder with root also uses to hide processes from other accounts. Adapted from SigmaHQ (DRL
+  1.1).
+tags:
+- attack.defense_evasion
+- attack.t1564
+- synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+- Hardening scripts that remount /proc with hidepid=2.
+detection:
+  selection:
+    Image|endswith: /mount
+    CommandLine|contains|all:
+    - hidepid=2
+    - ' -o '
+  condition: selection

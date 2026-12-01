@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/systemctl",
+    "cmdline": "systemctl stop kesl"
+  },
+  "non_matching": {
+    "image": "/usr/bin/systemctl",
+    "cmdline": "systemctl status kesl",
+    "note": "Near miss: querying kesl; the boundary is stop."
+  }
+}

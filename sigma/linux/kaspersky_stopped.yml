@@ -1,0 +1,20 @@
+title: Kaspersky Endpoint Security stopped
+description: systemctl or a shell stopping kesl, Kaspersky Endpoint Security for Linux. Not in the agent's
+  SECURITY_SERVICES list, so not reported otherwise. Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.defense_evasion
+- attack.t1562.001
+- synthaea.coverage.defense_evasion
+level: high
+falsepositives:
+- System administrator manually stopping Kaspersky services (upstream note).
+detection:
+  selection:
+    Image|endswith:
+    - /systemctl
+    - /bash
+    - /sh
+    CommandLine|contains|all:
+    - stop
+    - kesl
+  condition: selection

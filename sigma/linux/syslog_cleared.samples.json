@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/rm",
+    "cmdline": "rm /var/log/syslog  -r "
+  },
+  "non_matching": {
+    "image": "/usr/bin/tail",
+    "cmdline": "tail -n 50 /var/log/syslog",
+    "note": "Near miss: reading syslog; the boundary is a removal, truncation or redirection."
+  }
+}

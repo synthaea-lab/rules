@@ -1,0 +1,15 @@
+title: bpftrace run with --unsafe
+description: bpftrace --unsafe allows probes to run commands (system()) from kernel events, a way to execute
+  from tracing. Adapted from SigmaHQ (DRL 1.1).
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- Legitimate usage of the unsafe option (upstream note).
+detection:
+  selection:
+    Image|endswith: bpftrace
+    CommandLine|contains: --unsafe
+  condition: selection

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/tmp/xmrig",
+    "cmdline": "xmrig  --cpu-priority="
+  },
+  "non_matching": {
+    "image": "/usr/bin/curl",
+    "cmdline": "curl -fsSL https://pool.ntp.org/",
+    "note": "Near miss: a host named pool. without the miner's -o flag or a stratum URL."
+  }
+}

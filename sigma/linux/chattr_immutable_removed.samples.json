@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/chattr",
+    "cmdline": "chattr  -i "
+  },
+  "non_matching": {
+    "image": "/usr/bin/chattr",
+    "cmdline": "chattr +i /etc/resolv.conf",
+    "note": "Near miss: setting the attribute; the boundary is its removal (-i)."
+  }
+}

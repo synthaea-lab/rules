@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/mount",
+    "cmdline": "mount hidepid=2  -o "
+  },
+  "non_matching": {
+    "image": "/usr/bin/mount",
+    "cmdline": "mount -o remount,ro /boot",
+    "note": "Near miss: a remount with other options; the boundary is hidepid=2."
+  }
+}

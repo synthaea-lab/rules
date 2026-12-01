@@ -1,0 +1,78 @@
+title: Offensive security tool executed
+description: 'A known offensive tool runs by its file name: C2 frameworks (Metasploit, Sliver, Havoc,
+  Cobalt Strike), scanners, web enumerators, crackers and linpeas. The upstream /httpx entry is dropped:
+  httpx is also the Python HTTP client''s command. Adapted from SigmaHQ (DRL 1.1).'
+tags:
+- attack.resource_development
+- attack.t1588.002
+- synthaea.coverage.resource_development
+level: high
+falsepositives:
+- Authorized penetration testing and red-team hosts.
+detection:
+  selection_c2_frameworks:
+    Image|endswith:
+    - /crackmapexec
+    - /havoc
+    - /merlin-agent
+    - /merlinServer-Linux-x64
+    - /msfconsole
+    - /msfvenom
+    - /ps-empire server
+    - /ps-empire
+    - /sliver-client
+    - /sliver-server
+    - /Villain.py
+  selection_c2_framework_cobaltstrike:
+    Image|contains:
+    - /cobaltstrike
+    - /teamserver
+  selection_scanners:
+    Image|endswith:
+    - /autorecon
+    - /legion
+    - /naabu
+    - /netdiscover
+    - /nuclei
+    - /recon-ng
+  selection_scanners_sniper:
+    Image|contains: /sniper
+  selection_web_enum:
+    Image|endswith:
+    - /dirb
+    - /dirbuster
+    - /eyewitness
+    - /feroxbuster
+    - /ffuf
+    - /gobuster
+    - /wfuzz
+    - /whatweb
+  selection_web_vuln:
+    Image|endswith:
+    - /joomscan
+    - /nikto
+    - /wpscan
+  selection_exploit_tools:
+    Image|endswith:
+    - /aircrack-ng
+    - /bloodhound-python
+    - /bpfdos
+    - /ebpfki
+    - /evil-winrm
+    - /hashcat
+    - /hoaxshell.py
+    - /hydra
+    - /john
+    - /ncrack
+    - /nxc-ubuntu-latest
+    - /pidhide
+    - /pspy32
+    - /pspy32s
+    - /pspy64
+    - /pspy64s
+    - /setoolkit
+    - /sqlmap
+    - /writeblocker
+  selection_linpeas:
+    Image|contains: /linpeas
+  condition: 1 of selection_*
