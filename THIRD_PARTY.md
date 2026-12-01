@@ -29,6 +29,15 @@ import: **DRL 1.1, MIT, BSD, CC0, Apache-2.0 and public domain**. Non-commercial
 source-available (Elastic License 2.0) and copyleft (GPL) content is **not** imported; see the
 registry survey in [`docs/third-party-registries.md`](docs/third-party-registries.md).
 
+## IOC feeds
+
+The indicators in [`ioc/`](ioc/) are written by the project's contributors, with one third-party
+item: [`ioc/eicar.txt`](ioc/eicar.txt) lists the SHA-256 of the **EICAR Standard Anti-Virus Test
+File** (the [European Institute for Computer Antivirus Research](https://www.eicar.org/download-anti-malware-testfile/)).
+The test file is published for free distribution so that anti-malware detection can be exercised
+with a universally safe sample, and a cryptographic hash of a public file is a fact, not a
+copyrightable work. It is included so operators can verify the executed-image-hash path.
+
 ## Imported rules
 
 All rules below are adapted from **[SigmaHQ/sigma](https://github.com/SigmaHQ/sigma)**, under the

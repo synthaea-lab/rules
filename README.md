@@ -18,6 +18,7 @@ The technical documentation is in [docs/README.md](docs/README.md).
 | --- | --- | --- |
 | [`sigma/`](sigma/) | Behavioral rules on process execution events, one directory per platform | the agent's `sigma` engine |
 | [`yara/`](yara/) | File and process-memory content rules, one directory per category | the agent's `yara` engine (YARA-X) |
+| [`ioc/`](ioc/) | IOC feeds: lists of known-bad file hashes, IP addresses and domains | the agent's `intel` engine |
 
 The Sigma rules cover Linux, Windows and macOS: reverse shells, encoded and piped commands,
 credential dumping (LSASS, SAM and SECURITY hives, NTDS, `/etc/shadow`), persistence through
@@ -25,7 +26,9 @@ cron, SSH keys, services and scheduled tasks, privilege escalation through GTFOB
 capabilities, security-tool tampering (Defender, firewall, auditd), lateral movement with
 PsExec and WMIC, and exfiltration to paste and cloud storage services. The YARA rules detect
 minimal PHP and JSP web shells, plus a marker rule for the benign payloads used in lab
-scenarios.
+scenarios. The IOC feeds carry a small, lab-proven set of atomic indicators — a non-routable set
+the benign scenarios exercise and the public EICAR test-file hash; an IOC match is reported, never
+acted on.
 
 Every rule carries a severity, a false-positive note and at least one MITRE ATT&CK technique.
 
@@ -57,9 +60,10 @@ Sigma samples sit next to their rule as `<rule>.samples.json`:
 
 ## Using the rules
 
-The agent loads rules from `<content-dir>/rules/sigma` and `<content-dir>/rules/yara`. The
-content directory defaults to `<storage.state_dir>/content` (`/var/lib/synthaea/content` on
-Linux). A host loads only the Sigma directories for its platform:
+The agent loads Sigma and YARA rules from `<content-dir>/rules/sigma` and
+`<content-dir>/rules/yara`, and IOC feeds from `<content-dir>/ioc` (a sibling of `rules/`, not
+under it). The content directory defaults to `<storage.state_dir>/content`
+(`/var/lib/synthaea/content` on Linux). A host loads only the Sigma directories for its platform:
 
 | Host | Loads |
 | --- | --- |
@@ -68,9 +72,9 @@ Linux). A host loads only the Sigma directories for its platform:
 | macOS | `sigma/macos/` and `sigma/linux/` |
 
 The agent packages do not bundle these rules yet. To use them, copy `sigma/` and `yara/`
-into `<content-dir>/rules/`, or run `agent run --content-dir <dir>` where `<dir>` contains
-this checkout as `rules/`. With a control plane, content is distributed as a signed
-manifest per rollout ring. The
+into `<content-dir>/rules/` and `ioc/` into `<content-dir>/ioc/`, or run
+`agent run --content-dir <dir>` where `<dir>` contains this checkout as `rules/`. With a control
+plane, content is distributed as a signed manifest per rollout ring. The
 [detection content guide](https://www.synthaea.com/en/docs/detection-content) covers both
 paths.
 
