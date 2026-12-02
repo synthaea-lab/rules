@@ -52,6 +52,7 @@ a rule.
 | [`python_os_system_shell`](../sigma/linux/python_os_system_shell.yml) | Python one-liner starting a shell with os.system | high | T1059.006 | no |
 | [`python_pty_spawn`](../sigma/linux/python_pty_spawn.yml) | Python spawning a pseudo-terminal | medium | T1059.006 | no |
 | [`reverse_shell`](../sigma/linux/reverse_shell.yml) | Reverse shell via /dev/tcp or nc/ncat with execution | critical | T1059.004, T1071 | no |
+| [`rpm_eval_shell`](../sigma/linux/rpm_eval_shell.yml) | Shell started through rpm | medium | T1059.004 | no |
 | [`rsync_remote_shell_option`](../sigma/linux/rsync_remote_shell_option.yml) | Shell given to rsync as its remote shell | high | T1059.004 | no |
 | [`rsync_spawned_shell`](../sigma/linux/rsync_spawned_shell.yml) | Shell spawned by rsync | high | T1059.004 | yes |
 | [`security_tools_disabled`](../sigma/linux/security_tools_disabled.yml) | Firewall, SELinux or Carbon Black stopped or disabled | medium | T1562.001, T1562.004 | no |

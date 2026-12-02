@@ -14,6 +14,9 @@ level: high
 falsepositives:
   - Legitimate sysadmin maintenance (editing crontab, adding an SSH key, enabling a
     systemd service) during a scheduled change window.
+  - The `ExecStopPost` shell of man-db's `man-db-cache-update.service`, which runs on every
+    install of a package that ships a man page. Its command line names `systemctl enable`
+    inside a conditional that only runs after a signal; it is excluded by `filter_main_man_db`.
 detection:
   selection:
     CommandLine|contains:
@@ -23,4 +26,7 @@ detection:
       - '>> ~/.bashrc'
       - '>> /etc/rc.local'
       - 'systemctl enable'
-  condition: selection
+  # The whole command line, not a substring: a command that merely contains this text still matches.
+  filter_main_man_db:
+    CommandLine: '/bin/sh -c [ "$SERVICE_RESULT" == "signal" ] && /usr/bin/systemctl enable man-db-restart-cache-update.service || true'
+  condition: selection and not 1 of filter_main_*
