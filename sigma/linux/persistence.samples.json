@@ -4,7 +4,8 @@
     "cmdline": "bash -c echo ssh-rsa AAAA... >> ~/.ssh/authorized_keys"
   },
   "non_matching": {
-    "image": "/usr/bin/crontab",
-    "cmdline": "crontab -l"
+    "image": "/bin/sh",
+    "cmdline": "/bin/sh -c [ \"$SERVICE_RESULT\" == \"signal\" ] && /usr/bin/systemctl enable man-db-restart-cache-update.service || true",
+    "note": "Near miss: the shell man-db-cache-update.service runs after every install of a package with a man page. Its text names `systemctl enable` but only runs it after a signal; the boundary is the whole command line."
   }
 }
