@@ -1,0 +1,15 @@
+{
+  "matching": {
+    "image": "/usr/bin/whoami",
+    "cmdline": "whoami",
+    "parentimage": "/usr/bin/bash",
+    "parentcommandline": "bash -i"
+  },
+  "non_matching": {
+    "image": "/usr/bin/whoami",
+    "cmdline": "whoami",
+    "parentimage": "/usr/bin/bash",
+    "parentcommandline": "-bash",
+    "note": "Near miss: the same child under a login shell; the boundary is the parent's exact bash -i command line."
+  }
+}

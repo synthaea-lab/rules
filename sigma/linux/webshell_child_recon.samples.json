@@ -1,0 +1,15 @@
+{
+  "matching": {
+    "image": "/usr/bin/whoami",
+    "cmdline": "whoami",
+    "parentimage": "/usr/lib/jvm/java-17-openjdk-amd64/bin/java",
+    "parentcommandline": "/usr/lib/jvm/java-17-openjdk-amd64/bin/java -Dcatalina.base=/var/lib/tomcat9 -Dcatalina.home=/usr/share/tomcat9 org.apache.catalina.startup.Bootstrap start"
+  },
+  "non_matching": {
+    "image": "/usr/bin/whoami",
+    "cmdline": "whoami",
+    "parentimage": "/usr/lib/jvm/java-17-openjdk-amd64/bin/java",
+    "parentcommandline": "/usr/lib/jvm/java-17-openjdk-amd64/bin/java -jar /opt/app/service.jar",
+    "note": "Near miss: the same child under a JVM that is not Tomcat or WebSphere; the boundary is the parent's command line, not its image."
+  }
+}

@@ -1,0 +1,47 @@
+title: Recon command spawned by a web server or a Java application server
+description: A web server (httpd, nginx, lighttpd, apache2, node, caddy) or a Tomcat or WebSphere JVM
+  starting whoami, ifconfig, ip, uname, cat, crontab, hostname, iptables, netstat, pwd or route. A web
+  application rarely needs these; a web shell's first commands usually are. The JVM is told by its
+  command line (ParentCommandLine), its image is only java. Adapted from SigmaHQ (DRL 1.1), detection
+  unchanged.
+tags:
+- attack.persistence
+- attack.t1505.003
+- synthaea.coverage.persistence
+level: high
+falsepositives:
+- A web application that shells out to one of these tools by design (a status page calling uname or ip).
+detection:
+  selection_parent_general:
+    ParentImage|endswith:
+    - /httpd
+    - /lighttpd
+    - /nginx
+    - /apache2
+    - /node
+    - /caddy
+  selection_parent_tomcat:
+    ParentCommandLine|contains|all:
+    - /bin/java
+    - tomcat
+  selection_parent_websphere:
+    ParentCommandLine|contains|all:
+    - /bin/java
+    - websphere
+  selection_child_processes:
+    Image|endswith:
+    - /whoami
+    - /ifconfig
+    - /ip
+    - /bin/uname
+    - /bin/cat
+    - /bin/crontab
+    - /hostname
+    - /iptables
+    - /netstat
+    - /pwd
+    - /route
+  filter_optional_ip_neigh:
+    ParentImage|endswith: /node
+    CommandLine|contains: ip neigh show
+  condition: 1 of selection_parent_* and selection_child_processes and not 1 of filter_optional_*

@@ -1,0 +1,23 @@
+title: Shell spawned through git's pager
+description: A shell with its input tied to its output (sh 0<&1) started by git run as git -p help, the
+  GTFOBins escape where the pager's ! command runs a shell. Under a sudo rule that allows git it is a
+  root shell; in a restricted shell it is a way out. Adapted from SigmaHQ (DRL 1.1), detection
+  unchanged.
+tags:
+- attack.execution
+- attack.t1059
+- synthaea.coverage.execution
+level: high
+falsepositives:
+- None known.
+detection:
+  selection:
+    ParentImage|endswith: /git
+    ParentCommandLine|contains|all:
+    - ' -p '
+    - help
+    CommandLine|contains:
+    - bash 0<&1
+    - dash 0<&1
+    - sh 0<&1
+  condition: selection
