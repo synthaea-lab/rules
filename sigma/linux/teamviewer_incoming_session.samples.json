@@ -1,0 +1,13 @@
+{
+  "matching": {
+    "image": "/opt/teamviewer/tv_bin/TeamViewer_Desktop",
+    "cmdline": "/opt/teamviewer/tv_bin/TeamViewer_Desktop --IPCport 5939 --Module 1",
+    "parentimage": "/opt/teamviewer/tv_bin/TeamViewer_Service"
+  },
+  "non_matching": {
+    "image": "/opt/teamviewer/tv_bin/TeamViewer_Desktop",
+    "cmdline": "/opt/teamviewer/tv_bin/TeamViewer_Desktop --IPCport 5939",
+    "parentimage": "/opt/teamviewer/tv_bin/TeamViewer_Service",
+    "note": "Near miss: the desktop process without the session module an incoming connection starts."
+  }
+}

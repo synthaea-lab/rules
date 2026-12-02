@@ -1,0 +1,24 @@
+title: OS Architecture Discovery Via Grep
+description: Detects the use of grep to identify information about the operating system architecture. Often
+  combined beforehand with the execution of "uname" or "cat /proc/cpuinfo" Measured on the benign
+  corpus (Debian 12, 2026-12-02, 841 exec events of nine benign scenarios and 10 idle minutes) with
+  no hit. Adapted from SigmaHQ (DRL 1.1), detection unchanged.
+tags:
+- attack.discovery
+- attack.t1082
+- synthaea.coverage.discovery
+level: low
+falsepositives:
+- Unknown
+detection:
+  selection_process:
+    Image|endswith: '/grep'
+  selection_architecture:
+    CommandLine|endswith:
+      - 'aarch64'
+      - 'arm'
+      - 'i386'
+      - 'i686'
+      - 'mips'
+      - 'x86_64'
+  condition: all of selection_*

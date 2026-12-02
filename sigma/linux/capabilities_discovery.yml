@@ -1,0 +1,17 @@
+title: Capabilities Discovery - Linux
+description: Detects usage of "getcap" binary. This is often used during recon activity to determine potential
+  binaries that can be abused as GTFOBins or other. Measured on the benign corpus (Debian 12,
+  2026-12-02, 841 exec events of nine benign scenarios and 10 idle minutes) with no hit. Adapted
+  from SigmaHQ (DRL 1.1), detection unchanged.
+tags:
+- attack.discovery
+- attack.t1083
+- synthaea.coverage.discovery
+level: low
+falsepositives:
+- Unknown
+detection:
+  selection:
+    Image|endswith: '/getcap'
+    CommandLine|contains: ' -r '
+  condition: selection

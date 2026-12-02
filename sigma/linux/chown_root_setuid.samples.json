@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/dash",
+    "cmdline": "sh -c chown root /tmp/.x; chmod u+s /tmp/.x"
+  },
+  "non_matching": {
+    "image": "/usr/bin/dash",
+    "cmdline": "sh -c chown root /srv/app; chmod 755 /srv/app",
+    "note": "Near miss: the same chown without setting the setuid bit; the boundary is chmod u+s or g+s."
+  }
+}

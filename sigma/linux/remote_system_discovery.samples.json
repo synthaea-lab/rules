@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/ping",
+    "cmdline": "ping -c 1 192.168.1.1"
+  },
+  "non_matching": {
+    "image": "/usr/bin/ping",
+    "cmdline": "ping -c 1 example.test",
+    "note": "Near miss: a name, not a private address; the boundary is the private range."
+  }
+}

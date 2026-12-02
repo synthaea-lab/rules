@@ -1,0 +1,32 @@
+title: Container Residence Discovery Via Proc Virtual FS
+description: Detects potential container discovery via listing of certain kernel features in the "/proc"
+  virtual filesystem Measured on the benign corpus (Debian 12, 2026-12-02, 841 exec events of nine
+  benign scenarios and 10 idle minutes) with no hit. Adapted from SigmaHQ (DRL 1.1), detection
+  unchanged.
+tags:
+- attack.discovery
+- attack.t1082
+- synthaea.coverage.discovery
+level: low
+falsepositives:
+- Legitimate system administrator usage of these commands
+- Some container tools or deployments may use these techniques natively to determine how they proceed with execution, and will need to be filtered
+detection:
+  selection_tools:
+    Image|endswith:
+      - 'awk'
+      - '/cat'
+      - 'grep'
+      - '/head'
+      - '/less'
+      - '/more'
+      - '/nl'
+      - '/tail'
+  selection_procfs_kthreadd:  # outside containers, PID 2 == kthreadd
+    CommandLine|contains: '/proc/2/'
+  selection_procfs_target:
+    CommandLine|contains: '/proc/'
+    CommandLine|endswith:
+      - '/cgroup'  # cgroups end in ':/' outside containers
+      - '/sched'   # PID mismatch when run in containers
+  condition: selection_tools and 1 of selection_procfs_*

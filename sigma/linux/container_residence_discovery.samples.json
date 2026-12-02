@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/cat",
+    "cmdline": "cat /proc/1/cgroup"
+  },
+  "non_matching": {
+    "image": "/usr/bin/cat",
+    "cmdline": "cat /proc/cpuinfo",
+    "note": "Near miss: a procfs read that says nothing about a container; the boundary is cgroup, sched or pid 2."
+  }
+}

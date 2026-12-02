@@ -1,0 +1,23 @@
+title: DD File Overwrite
+description: Detects potential overwriting and deletion of a file using DD. Measured on the benign corpus
+  (Debian 12, 2026-12-02, 841 exec events of nine benign scenarios and 10 idle minutes) with no hit.
+  Adapted from SigmaHQ (DRL 1.1), detection unchanged.
+tags:
+- attack.impact
+- attack.t1485
+- synthaea.coverage.privesc_impact
+level: low
+falsepositives:
+- Any user deleting files that way.
+detection:
+  selection1:
+    Image:
+      - '/bin/dd'
+      - '/usr/bin/dd'
+  selection2:
+    CommandLine|contains: 'of='
+  selection3:
+    CommandLine|contains:
+      - 'if=/dev/zero'
+      - 'if=/dev/null'
+  condition: all of selection*

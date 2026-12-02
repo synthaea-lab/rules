@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/dd",
+    "cmdline": "dd if=/dev/zero of=/var/log/auth.log bs=1M count=1"
+  },
+  "non_matching": {
+    "image": "/usr/bin/dd",
+    "cmdline": "dd if=/dev/sda of=/backup/disk.img bs=4M",
+    "note": "Near miss: a disk image copy; the boundary is the zero or null source."
+  }
+}

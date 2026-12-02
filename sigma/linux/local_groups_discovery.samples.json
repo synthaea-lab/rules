@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/getent",
+    "cmdline": "getent group sudo"
+  },
+  "non_matching": {
+    "image": "/usr/bin/getent",
+    "cmdline": "getent hosts example.test",
+    "note": "Near miss: a host lookup with the same tool; the boundary is the group database."
+  }
+}

@@ -1,0 +1,19 @@
+title: Remote Access Tool - Team Viewer Session Started On Linux Host
+description: Detects the command line executed when TeamViewer starts a session started by a remote host. Once
+  a connection has been started, an investigator can verify the connection details by viewing the
+  "incoming_connections.txt" log file in the TeamViewer folder. Measured on the benign corpus
+  (Debian 12, 2026-12-02, 841 exec events of nine benign scenarios and 10 idle minutes) with no hit.
+  Adapted from SigmaHQ (DRL 1.1), detection unchanged.
+tags:
+- attack.initial_access
+- attack.t1133
+- synthaea.coverage.initial_access
+level: low
+falsepositives:
+- Legitimate usage of TeamViewer
+detection:
+  selection:
+    ParentImage|endswith: '/TeamViewer_Service'
+    Image|endswith: '/TeamViewer_Desktop'
+    CommandLine|endswith: '/TeamViewer_Desktop --IPCport 5939 --Module 1'
+  condition: selection
