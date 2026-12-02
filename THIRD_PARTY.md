@@ -101,5 +101,7 @@ rule file and its Sigma `id`, and the upstream author(s). The source link for ev
 | `sigma/linux/celery_worker_shell.yml` | `linux/process_creation/proc_creation_lnx_celery_worker_shell_spawn.yml` | `904f6442-3b57-4b3f-987c-1559f58ce8d8` | Jennifer Batina |
 | `sigma/linux/git_pager_shell.yml` | `linux/process_creation/proc_creation_lnx_git_shell_execution.yml` | `47b3bbd4-1bf7-48cc-84ab-995362aaa75a` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
 | `sigma/linux/interactive_bash_child.yml` | `linux/process_creation/proc_creation_lnx_susp_interactive_bash.yml` | `ea3ecad2-db86-4a89-ad0b-132a10d2db55` | Florian Roth (Nextron Systems) |
+| `sigma/linux/chmod_sensitive_dirs.yml` | `linux/process_creation/proc_creation_lnx_chmod_targeting_sensitive_directories.yml` | `6419afd1-3742-47a5-a7e6-b50386cd15f8` | Christopher Peacock @SecurePeacock, SCYTHE @scythe_io |
+| `sigma/linux/local_account_discovery.yml` | `linux/process_creation/proc_creation_lnx_local_account.yml` | `b45e3d6f-42c6-47d8-a478-df6bd6cf534c` | Alejandro Ortuno, oscd.community, CheraghiMilad |
 
 When adding or removing an imported rule, update this table in the same pull request.
