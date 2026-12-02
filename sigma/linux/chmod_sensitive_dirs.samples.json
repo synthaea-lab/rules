@@ -1,0 +1,13 @@
+{
+  "matching": {
+    "image": "/usr/bin/chmod",
+    "cmdline": "chmod +x /tmp/.cache/update"
+  },
+  "non_matching": {
+    "image": "/usr/bin/chmod",
+    "cmdline": "chmod 644 /etc/ssh/ssh_config",
+    "parentimage": "/usr/bin/dash",
+    "parentcommandline": "/bin/sh /var/lib/dpkg/info/openssh-client.postinst configure 1:9.2p1-2",
+    "note": "Near miss: the same kind of chmod under /etc run by a package's postinst configure; the boundary is the parent's command line."
+  }
+}

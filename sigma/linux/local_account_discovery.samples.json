@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/getent",
+    "cmdline": "getent passwd"
+  },
+  "non_matching": {
+    "image": "/usr/bin/id",
+    "cmdline": "id -u",
+    "note": "Near miss: id -u, which /etc/profile runs at every login; the upstream selection on id is what this adaptation removes."
+  }
+}

@@ -1,0 +1,64 @@
+title: Local account discovery
+description: The local accounts read or listed (/etc/passwd, /etc/shadow or /etc/sudoers read with cat,
+  head, tail, less, vi..., getent passwd or shadow, last, lastlog, lastb, who, w, users, finger,
+  lsof -u, ypcat passwd, a root entry (x:0:) on the command line), an intruder's first look at who
+  else is on the host. Adapted from SigmaHQ (DRL 1.1) with one selection removed, selection_id
+  (any id). On the benign corpus (Debian 12, 2026-12-02) it made all nine hits, every one id -u,
+  which Debian's /etc/profile runs at each login and every root-checking script runs; the other
+  selections made none.
+tags:
+- attack.discovery
+- attack.t1087.001
+- synthaea.coverage.discovery
+level: low
+falsepositives:
+- An administrator listing accounts or logins.
+detection:
+  selection_lastlog:
+    Image|endswith:
+    - /lastlog
+    - /last
+    - /lastb
+  selection_root_string:
+    CommandLine|contains: 'x:0:'
+  selection_read_utilities:
+    Image|endswith:
+    - /cat
+    - /ed
+    - /emacs
+    - /head
+    - /less
+    - /makemap
+    - /more
+    - /nano
+    - /sqlite3
+    - /tail
+    - /vi
+    - /vim
+    CommandLine|contains:
+    - /etc/passwd
+    - /etc/shadow
+    - /etc/sudoers
+    - master.passwd
+    - pwd.db
+  selection_lsof:
+    Image|endswith: /lsof
+    CommandLine|contains: -u
+  selection_getent:
+    Image|endswith: /getent
+    CommandLine|contains:
+    - ' passwd'
+    - ' shadow'
+  selection_who:
+    Image|endswith:
+    - /finger
+    - /users
+    - /w
+    - /who
+  selection_ypcat:
+    Image|endswith: /ypcat
+    CommandLine|contains: passwd
+  filter_optional_landscape_sysinfo:
+    ParentCommandLine|contains: /usr/bin/landscape-sysinfo
+    Image|endswith: /who
+  condition: 1 of selection_* and not 1 of filter_optional_*
