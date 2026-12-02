@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/rpm",
+    "cmdline": "rpm --eval %{lua:os.execute(\"/bin/sh\")}"
+  },
+  "non_matching": {
+    "image": "/usr/bin/rpm",
+    "cmdline": "rpm --eval %{_arch}",
+    "note": "Near miss: rpm expanding an ordinary macro; the boundary is the Lua os.execute call or the --pipe option, not rpm --eval."
+  }
+}

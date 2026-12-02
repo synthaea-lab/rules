@@ -1,0 +1,19 @@
+title: Shell started through rpm
+description: 'rpm given a Lua os.execute macro or the --pipe option: the command runs as the user rpm runs
+  as, root under sudo, so a sudo rule that allows rpm hands out a root shell (GTFOBins). The RPM-family
+  counterpart of apt_hook_shell. Macros read from a spec file or a macro file are not on the command line
+  and are outside this rule.'
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- A packager testing a Lua macro with rpm --eval from the command line.
+detection:
+  selection:
+    Image|endswith: /rpm
+    CommandLine|contains:
+    - os.execute
+    - ' --pipe '
+  condition: selection
