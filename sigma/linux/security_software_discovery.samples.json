@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/grep",
+    "cmdline": "grep falcond"
+  },
+  "non_matching": {
+    "image": "/usr/bin/grep",
+    "cmdline": "grep nginx",
+    "note": "Near miss: grep for an ordinary service; the boundary is a security agent's name."
+  }
+}

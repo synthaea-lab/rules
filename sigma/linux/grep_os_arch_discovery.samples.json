@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/grep",
+    "cmdline": "grep x86_64"
+  },
+  "non_matching": {
+    "image": "/usr/bin/grep",
+    "cmdline": "grep -c processor /proc/cpuinfo",
+    "note": "Near miss: counting CPUs; the boundary is a command line ending in an architecture name."
+  }
+}

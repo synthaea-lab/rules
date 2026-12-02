@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/ls",
+    "cmdline": "ls -la /.dockerenv"
+  },
+  "non_matching": {
+    "image": "/usr/bin/ls",
+    "cmdline": "ls -la /etc",
+    "note": "Near miss: the same tool on another path; the boundary is .dockerenv."
+  }
+}

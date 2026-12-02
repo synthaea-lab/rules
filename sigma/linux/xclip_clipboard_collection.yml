@@ -1,0 +1,21 @@
+title: Clipboard Collection with Xclip Tool
+description: Detects attempts to collect data stored in the clipboard from users with the usage of xclip tool.
+  Xclip has to be installed. Highly recommended using rule on servers, due to high usage of
+  clipboard utilities on user workstations. Measured on the benign corpus (Debian 12, 2026-12-02,
+  841 exec events of nine benign scenarios and 10 idle minutes) with no hit. Adapted from SigmaHQ
+  (DRL 1.1), detection unchanged.
+tags:
+- attack.collection
+- attack.t1115
+- synthaea.coverage.collection_exfiltration
+level: low
+falsepositives:
+- Legitimate usage of xclip tools.
+detection:
+  selection:
+    Image|contains: 'xclip'
+    CommandLine|contains|all:
+      - '-sel'
+      - 'clip'
+      - '-o'
+  condition: selection

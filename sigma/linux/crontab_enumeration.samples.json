@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/crontab",
+    "cmdline": "crontab -l"
+  },
+  "non_matching": {
+    "image": "/usr/bin/crontab",
+    "cmdline": "crontab -r",
+    "note": "Near miss: removing the user's crontab, not listing it."
+  }
+}

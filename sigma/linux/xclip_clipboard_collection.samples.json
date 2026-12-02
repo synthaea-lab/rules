@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/xclip",
+    "cmdline": "xclip -selection clipboard -o"
+  },
+  "non_matching": {
+    "image": "/usr/bin/xclip",
+    "cmdline": "xclip -selection clipboard",
+    "note": "Near miss: copying into the clipboard; the boundary is -o, reading it out."
+  }
+}

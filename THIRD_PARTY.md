@@ -103,5 +103,17 @@ rule file and its Sigma `id`, and the upstream author(s). The source link for ev
 | `sigma/linux/interactive_bash_child.yml` | `linux/process_creation/proc_creation_lnx_susp_interactive_bash.yml` | `ea3ecad2-db86-4a89-ad0b-132a10d2db55` | Florian Roth (Nextron Systems) |
 | `sigma/linux/chmod_sensitive_dirs.yml` | `linux/process_creation/proc_creation_lnx_chmod_targeting_sensitive_directories.yml` | `6419afd1-3742-47a5-a7e6-b50386cd15f8` | Christopher Peacock @SecurePeacock, SCYTHE @scythe_io |
 | `sigma/linux/local_account_discovery.yml` | `linux/process_creation/proc_creation_lnx_local_account.yml` | `b45e3d6f-42c6-47d8-a478-df6bd6cf534c` | Alejandro Ortuno, oscd.community, CheraghiMilad |
+| `sigma/linux/capabilities_discovery.yml` | `linux/process_creation/proc_creation_lnx_capa_discovery.yml` | `d8d97d51-122d-4cdd-9e2f-01b4b4933530` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/xclip_clipboard_collection.yml` | `linux/process_creation/proc_creation_lnx_clipboard_collection.yml` | `ec127035-a636-4b9a-8555-0efd4e59f316` | Pawel Mazur, Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research), MSTIC |
+| `sigma/linux/crontab_enumeration.yml` | `linux/process_creation/proc_creation_lnx_crontab_enumeration.yml` | `403ed92c-b7ec-4edd-9947-5b535ee12d46` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/dd_zero_overwrite.yml` | `linux/process_creation/proc_creation_lnx_dd_file_overwrite.yml` | `2953194b-e33c-4859-b9e8-05948c167447` | Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research), MSTIC |
+| `sigma/linux/grep_os_arch_discovery.yml` | `linux/process_creation/proc_creation_lnx_grep_os_arch_discovery.yml` | `d27ab432-2199-483f-a297-03633c05bae6` | Joseliyo Sanchez, @Joseliyo_Jstnk |
+| `sigma/linux/local_groups_discovery.yml` | `linux/process_creation/proc_creation_lnx_local_groups.yml` | `676381a6-15ca-4d73-a9c8-6a22e970b90d` | Ömer Günal, Alejandro Ortuno, oscd.community |
+| `sigma/linux/remote_system_discovery.yml` | `linux/process_creation/proc_creation_lnx_remote_system_discovery.yml` | `11063ec2-de63-4153-935e-b1a8b9e616f1` | Alejandro Ortuno, oscd.community |
+| `sigma/linux/security_software_discovery.yml` | `linux/process_creation/proc_creation_lnx_security_software_discovery.yml` | `c9d8b7fd-78e4-44fe-88f6-599135d46d60` | Daniil Yugoslavskiy, oscd.community |
+| `sigma/linux/chown_root_setuid.yml` | `linux/process_creation/proc_creation_lnx_setgid_setuid.yml` | `c21c4eaa-ba2e-419a-92b2-8371703cbe21` | Ömer Günal |
+| `sigma/linux/container_residence_discovery.yml` | `linux/process_creation/proc_creation_lnx_susp_container_residence_discovery.yml` | `746c86fb-ccda-4816-8997-01386263acc4` | Seth Hanford |
+| `sigma/linux/dockerenv_discovery.yml` | `linux/process_creation/proc_creation_lnx_susp_dockerenv_recon.yml` | `11701de9-d5a5-44aa-8238-84252f131895` | Seth Hanford |
+| `sigma/linux/teamviewer_incoming_session.yml` | `linux/process_creation/proc_creation_lnx_remote_access_tools_teamviewer_incoming_connection.yml` | `1f6b8cd4-3e60-47cc-b282-5aa1cbc9182d` | Josh Nickels, Qi Nan |
 
 When adding or removing an imported rule, update this table in the same pull request.

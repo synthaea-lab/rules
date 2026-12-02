@@ -1,0 +1,39 @@
+title: Linux Remote System Discovery
+description: Detects the enumeration of other remote systems. Measured on the benign corpus (Debian 12,
+  2026-12-02, 841 exec events of nine benign scenarios and 10 idle minutes) with no hit. Adapted
+  from SigmaHQ (DRL 1.1), detection unchanged.
+tags:
+- attack.discovery
+- attack.t1018
+- synthaea.coverage.discovery
+level: low
+falsepositives:
+- Legitimate administration activities
+detection:
+  selection_1:
+    Image|endswith: '/arp'
+    CommandLine|contains: '-a'
+  selection_2:
+    Image|endswith: '/ping'
+    CommandLine|contains:
+      - ' 10.' # 10.0.0.0/8
+      - ' 192.168.' # 192.168.0.0/16
+      - ' 172.16.' # 172.16.0.0/12
+      - ' 172.17.'
+      - ' 172.18.'
+      - ' 172.19.'
+      - ' 172.20.'
+      - ' 172.21.'
+      - ' 172.22.'
+      - ' 172.23.'
+      - ' 172.24.'
+      - ' 172.25.'
+      - ' 172.26.'
+      - ' 172.27.'
+      - ' 172.28.'
+      - ' 172.29.'
+      - ' 172.30.'
+      - ' 172.31.'
+      - ' 127.' # 127.0.0.0/8
+      - ' 169.254.' # 169.254.0.0/16
+  condition: 1 of selection*

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/sbin/getcap",
+    "cmdline": "getcap -r / "
+  },
+  "non_matching": {
+    "image": "/usr/sbin/getcap",
+    "cmdline": "getcap /usr/bin/ping",
+    "note": "Near miss: one file's capabilities, not a recursive search; the boundary is -r."
+  }
+}
