@@ -1,0 +1,15 @@
+{
+  "matching": {
+    "image": "/usr/bin/bash",
+    "cmdline": "bash 0<&1",
+    "parentimage": "/usr/bin/git",
+    "parentcommandline": "git -p help config"
+  },
+  "non_matching": {
+    "image": "/usr/bin/bash",
+    "cmdline": "bash 0<&1",
+    "parentimage": "/usr/bin/git",
+    "parentcommandline": "git help config",
+    "note": "Near miss: git help without -p (no forced pager); the boundary is the parent's -p flag."
+  }
+}

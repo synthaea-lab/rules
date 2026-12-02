@@ -97,5 +97,9 @@ rule file and its Sigma `id`, and the upstream author(s). The source link for ev
 | `sigma/linux/node_spawned_credential_scanner.yml` | `linux/process_creation/proc_creation_lnx_susp_script_interpretor_spawn_credential_scanner.yml` | `f0025a69-e1b7-4dda-a53c-db21fa2d4071` | Swachchhanda Shrawan Poudel (Nextron Systems) |
 | `sigma/linux/triple_cross_tc_install.yml` | `linux/process_creation/proc_creation_lnx_triple_cross_rootkit_install.yml` | `22236d75-d5a0-4287-bf06-c93b1770860f` | Nasreddine Bencherchali (Nextron Systems) |
 | `sigma/linux/triple_cross_execve_hijack.yml` | `linux/process_creation/proc_creation_lnx_triple_cross_rootkit_execve_hijack.yml` | `0326c3c8-7803-4a0f-8c5c-368f747f7c3e` | Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/webshell_child_recon.yml` | `linux/process_creation/proc_creation_lnx_webshell_detection.yml` | `818f7b24-0fba-4c49-a073-8b755573b9c7` | Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems) |
+| `sigma/linux/celery_worker_shell.yml` | `linux/process_creation/proc_creation_lnx_celery_worker_shell_spawn.yml` | `904f6442-3b57-4b3f-987c-1559f58ce8d8` | Jennifer Batina |
+| `sigma/linux/git_pager_shell.yml` | `linux/process_creation/proc_creation_lnx_git_shell_execution.yml` | `47b3bbd4-1bf7-48cc-84ab-995362aaa75a` | Li Ling, Andy Parkidomo, Robert Rakowski, Blake Hartstein (Bloomberg L.P.) |
+| `sigma/linux/interactive_bash_child.yml` | `linux/process_creation/proc_creation_lnx_susp_interactive_bash.yml` | `ea3ecad2-db86-4a89-ad0b-132a10d2db55` | Florian Roth (Nextron Systems) |
 
 When adding or removing an imported rule, update this table in the same pull request.

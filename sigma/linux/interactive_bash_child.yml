@@ -1,0 +1,31 @@
+title: Recon or network tool spawned by an interactive bash -i
+description: A process started by a shell whose whole command line is bash -i, the shell a reverse
+  shell one-liner starts (its redirections are not arguments, so the command line is bash -i), when the
+  child is whoami, iptables, nc, ncat or netcat, or carries python -c import, pty.spawn or base64. A
+  terminal's shell is a login shell (-bash) or plain bash, not bash -i. Adapted from SigmaHQ (DRL 1.1),
+  detection unchanged.
+tags:
+- attack.execution
+- attack.t1059.004
+- attack.defense_evasion
+- attack.t1036
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- Software that starts bash -i and runs these tools from it.
+detection:
+  selection:
+    ParentCommandLine: bash -i
+  anomaly1:
+    CommandLine|contains:
+    - '-c import '
+    - base64
+    - pty.spawn
+  anomaly2:
+    Image|endswith:
+    - whoami
+    - iptables
+    - /ncat
+    - /nc
+    - /netcat
+  condition: selection and 1 of anomaly*

@@ -1,0 +1,15 @@
+{
+  "matching": {
+    "image": "/usr/bin/dash",
+    "cmdline": "sh -c id",
+    "parentimage": "/usr/bin/python3.11",
+    "parentcommandline": "/usr/bin/python3 /usr/local/bin/celery -A tasks worker --loglevel=INFO"
+  },
+  "non_matching": {
+    "image": "/usr/bin/dash",
+    "cmdline": "sh -c id",
+    "parentimage": "/usr/bin/python3.11",
+    "parentcommandline": "/usr/bin/python3 /usr/local/bin/gunicorn app:app",
+    "note": "Near miss: a shell under a Python web worker that is not Celery; the boundary is the parent's command line."
+  }
+}

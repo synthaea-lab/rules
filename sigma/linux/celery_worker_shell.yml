@@ -1,0 +1,32 @@
+title: Shell spawned by a Celery worker
+description: A shell (sh, bash, dash, ash, busybox, zsh, ksh, csh, tcsh, fish) started directly by a
+  Python process whose command line names Celery. A Celery task that reaches a shell is evaluating a
+  string through shell=True or os.system, the shape of a command or prompt injection into a task (an
+  LLM agent's tool call included). Adapted from SigmaHQ (DRL 1.1), detection unchanged.
+tags:
+- attack.execution
+- attack.t1059.004
+- synthaea.coverage.execution
+level: medium
+falsepositives:
+- A Celery task that shells out by design (media processing with ffmpeg, a deployment task running git).
+detection:
+  selection_img:
+    Image|endswith:
+    - /ash
+    - /bash
+    - /busybox
+    - /csh
+    - /dash
+    - /fish
+    - /ksh
+    - /sh
+    - /tcsh
+    - /zsh
+    ParentCommandLine|contains: celery
+  selection_parent:
+  - ParentImage|endswith:
+    - /python
+    - /python3
+  - ParentImage|contains: /python3.
+  condition: all of selection_*
