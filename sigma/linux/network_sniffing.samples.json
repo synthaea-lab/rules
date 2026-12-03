@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/tcpdump",
+    "cmdline": "tcpdump -i eth0 -w /tmp/capture.pcap port 21"
+  },
+  "non_matching": {
+    "image": "/usr/bin/tcpdump",
+    "cmdline": "tcpdump -r /tmp/capture.pcap",
+    "note": "Near miss: reading a saved capture names no interface, so it sniffs nothing."
+  }
+}

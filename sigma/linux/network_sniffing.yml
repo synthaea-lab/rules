@@ -1,0 +1,28 @@
+title: Network Sniffing With a Packet Capture Tool
+description: Detects a packet capture tool started on a named interface (tcpdump, tshark, dumpcap,
+  tcpflow, ngrep), the way an intruder captures traffic for credentials sent in clear (FTP, HTTP
+  basic authentication, SNMP, Telnet). An administrator debugging the network runs the same
+  commands, which is why the level is low. Measured on the benign corpus (Debian 12, 2026-12-03,
+  the six benign scenarios that ran) and the 63 default scenarios with no hit beyond its own scenario.
+tags:
+- attack.credential_access
+- attack.discovery
+- attack.t1040
+level: low
+falsepositives:
+- An administrator or a monitoring tool capturing traffic to debug the network
+detection:
+  selection_capture_tool:
+    Image|endswith:
+    - '/tcpdump'
+    - '/tshark'
+    - '/dumpcap'
+    - '/tcpflow'
+  selection_capture_interface:
+    CommandLine|contains:
+    - ' -i '
+    - ' --interface'
+  selection_ngrep:
+    Image|endswith: '/ngrep'
+    CommandLine|contains: ' -d '
+  condition: (selection_capture_tool and selection_capture_interface) or selection_ngrep
