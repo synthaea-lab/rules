@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/import",
+    "cmdline": "import -window root /tmp/.s.png"
+  },
+  "non_matching": {
+    "image": "/usr/bin/import",
+    "cmdline": "import -window 0x2a00007 window.png",
+    "note": "Near miss: one window named by id, not the whole display."
+  }
+}

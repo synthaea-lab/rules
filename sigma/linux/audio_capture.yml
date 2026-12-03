@@ -1,0 +1,22 @@
+title: Audio Recorded From the Command Line
+description: Detects a microphone recording started from a command line, arecord, parecord, or
+  ffmpeg reading an ALSA or PulseAudio source, the way an intruder collects what is said near the
+  machine. A server has no reason to record sound; a desktop user recording on purpose does the
+  same, which is why the level is low.
+tags:
+- attack.collection
+- attack.t1123
+level: low
+falsepositives:
+- A user recording audio on purpose
+detection:
+  selection_recorder:
+    Image|endswith:
+    - '/arecord'
+    - '/parecord'
+  selection_ffmpeg:
+    Image|endswith: '/ffmpeg'
+    CommandLine|contains:
+    - '-f alsa'
+    - '-f pulse'
+  condition: selection_recorder or selection_ffmpeg

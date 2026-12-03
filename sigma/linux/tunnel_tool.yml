@@ -1,0 +1,21 @@
+title: Tunneling Tool Started
+description: Detects a reverse tunnel or proxy tool commonly dropped by intruders (chisel, ngrok,
+  frpc, rathole, gost), which carries a remote operator's traffic through the host past the
+  firewall. These tools have legitimate uses, but a server rarely needs one under these names.
+tags:
+- attack.command_and_control
+- attack.t1572
+- attack.t1090
+level: medium
+falsepositives:
+- A developer exposing a local service through ngrok
+- An administrator running a reverse proxy client on purpose
+detection:
+  selection:
+    Image|endswith:
+    - '/chisel'
+    - '/ngrok'
+    - '/frpc'
+    - '/rathole'
+    - '/gost'
+  condition: selection

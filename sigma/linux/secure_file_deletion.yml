@@ -1,0 +1,18 @@
+title: File Overwritten Before Deletion
+description: Detects shred, wipe or srm, which overwrite a file's contents before or instead of
+  deleting it, the way an intruder removes the tools and output left behind so they cannot be
+  recovered from the disk. Ordinary cleanup uses rm; overwriting first is rare outside disposal of
+  sensitive data, which is why the level is low.
+tags:
+- attack.defense_evasion
+- attack.t1070.004
+level: low
+falsepositives:
+- An administrator disposing of a key or a disk securely
+detection:
+  selection:
+    Image|endswith:
+    - '/shred'
+    - '/wipe'
+    - '/srm'
+  condition: selection

@@ -1,0 +1,20 @@
+title: Screen Captured From the Command Line
+description: Detects a capture of the whole X display from a command line, ImageMagick's import or
+  xwd given the root window, or scrot, the way an intruder on a desktop host collects what the user
+  is looking at. A user taking a screenshot by hand does the same, which is why the level is low.
+tags:
+- attack.collection
+- attack.t1113
+level: low
+falsepositives:
+- A user or a script taking a screenshot on purpose
+detection:
+  selection_import:
+    Image|endswith: '/import'
+    CommandLine|contains: '-window root'
+  selection_xwd:
+    Image|endswith: '/xwd'
+    CommandLine|contains: ' -root'
+  selection_scrot:
+    Image|endswith: '/scrot'
+  condition: selection_import or selection_xwd or selection_scrot

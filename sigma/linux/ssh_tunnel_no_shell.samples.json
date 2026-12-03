@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/ssh",
+    "cmdline": "ssh -N -R 9000:127.0.0.1:22 tunnel@203.0.113.7"
+  },
+  "non_matching": {
+    "image": "/usr/bin/ssh",
+    "cmdline": "ssh -L 5432:db:5432 admin@bastion",
+    "note": "Near miss: a local forward with a remote shell reaches a service, it exposes none."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/shred",
+    "cmdline": "shred -u -z /tmp/.x/implant"
+  },
+  "non_matching": {
+    "image": "/usr/bin/rm",
+    "cmdline": "rm -f /tmp/.x/implant",
+    "note": "Near miss: an ordinary delete leaves the data recoverable and is everyday cleanup."
+  }
+}

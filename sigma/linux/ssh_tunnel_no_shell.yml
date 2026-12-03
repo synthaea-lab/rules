@@ -1,0 +1,20 @@
+title: SSH Tunnel Opened Without a Remote Command
+description: Detects ssh started with -N together with a remote (-R) or dynamic (-D) forward, a
+  connection that runs nothing and only carries traffic, the way an intruder exposes an internal
+  service to a remote host or opens a SOCKS proxy into the network. Administrators open the same
+  tunnels, which is why the level is low.
+tags:
+- attack.command_and_control
+- attack.t1572
+level: low
+falsepositives:
+- An administrator opening a port forward or a SOCKS proxy on purpose
+detection:
+  selection_ssh:
+    Image|endswith: '/ssh'
+    CommandLine|contains: ' -N'
+  selection_forward:
+    CommandLine|contains:
+    - ' -R '
+    - ' -D '
+  condition: selection_ssh and selection_forward

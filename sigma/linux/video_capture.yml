@@ -1,0 +1,19 @@
+title: Webcam Recorded From the Command Line
+description: Detects a capture from a video device started from a command line, ffmpeg reading a
+  Video4Linux2 source or fswebcam, the way an intruder collects images of the people near the
+  machine. A user recording on purpose does the same, which is why the level is low.
+tags:
+- attack.collection
+- attack.t1125
+level: low
+falsepositives:
+- A user recording video or taking a picture on purpose
+detection:
+  selection_ffmpeg:
+    Image|endswith: '/ffmpeg'
+    CommandLine|contains:
+    - '-f v4l2'
+    - '-f video4linux2'
+  selection_fswebcam:
+    Image|endswith: '/fswebcam'
+  condition: selection_ffmpeg or selection_fswebcam

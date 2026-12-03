@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/arecord",
+    "cmdline": "arecord -f cd -d 60 /tmp/.a.wav"
+  },
+  "non_matching": {
+    "image": "/usr/bin/ffmpeg",
+    "cmdline": "ffmpeg -i talk.wav -f mp3 talk.mp3",
+    "note": "Near miss: converting a file reads no capture device."
+  }
+}

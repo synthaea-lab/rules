@@ -16,6 +16,7 @@ a rule.
 | Rule | Title | Level | ATT&CK | Lineage |
 | --- | --- | --- | --- | --- |
 | [`apt_hook_shell`](../sigma/linux/apt_hook_shell.yml) | Shell spawned through an apt Pre-Invoke hook | medium | T1059.004 | no |
+| [`audio_capture`](../sigma/linux/audio_capture.yml) | Audio recorded from the command line | low | T1123 | no |
 | [`audit_collection_disabled`](../sigma/linux/audit_collection_disabled.yml) | Linux audit collection explicitly disabled with auditctl | medium | T1562.001 | no |
 | [`audit_rules_deleted`](../sigma/linux/audit_rules_deleted.yml) | Every Linux audit rule deleted with auditctl -D | high | T1562.001 | no |
 | [`audit_service_masked_now`](../sigma/linux/audit_service_masked_now.yml) | Linux audit daemon masked and stopped immediately | medium | T1562.001 | no |
@@ -46,6 +47,7 @@ a rule.
 | [`node_spawned_credential_scanner`](../sigma/linux/node_spawned_credential_scanner.yml) | Node or Bun starting a credential scanner | high | T1552.001 | yes |
 | [`nohup_from_tmp`](../sigma/linux/nohup_from_tmp.yml) | nohup running a program from /tmp | medium | T1059.004 | no |
 | [`offensive_tool_executed`](../sigma/linux/offensive_tool_executed.yml) | Offensive security tool executed | high | T1588.002 | no |
+| [`password_policy_discovery`](../sigma/linux/password_policy_discovery.yml) | Password policy discovery | low | T1201 | no |
 | [`passworded_home_archive`](../sigma/linux/passworded_home_archive.yml) | Passworded archive of Linux home data | medium | T1560.001 | no |
 | [`persistence`](../sigma/linux/persistence.yml) | Persistence via cron, SSH authorized_keys or systemd service | high | T1053.003, T1098.004, T1543.002 | no |
 | [`proc_mounted_hidepid`](../sigma/linux/proc_mounted_hidepid.yml) | procfs mounted with hidepid=2 | medium | T1564 | no |
@@ -56,6 +58,8 @@ a rule.
 | [`rpm_eval_shell`](../sigma/linux/rpm_eval_shell.yml) | Shell started through rpm | medium | T1059.004 | no |
 | [`rsync_remote_shell_option`](../sigma/linux/rsync_remote_shell_option.yml) | Shell given to rsync as its remote shell | high | T1059.004 | no |
 | [`rsync_spawned_shell`](../sigma/linux/rsync_spawned_shell.yml) | Shell spawned by rsync | high | T1059.004 | yes |
+| [`screen_capture`](../sigma/linux/screen_capture.yml) | Screen captured from the command line | low | T1113 | no |
+| [`secure_file_deletion`](../sigma/linux/secure_file_deletion.yml) | File overwritten before deletion | low | T1070.004 | no |
 | [`security_tools_disabled`](../sigma/linux/security_tools_disabled.yml) | Firewall, SELinux or Carbon Black stopped or disabled | medium | T1562.001, T1562.004 | no |
 | [`setcap_shell_uid`](../sigma/linux/setcap_shell_uid.yml) | Setcap grants UID capability to a shell or interpreter | medium | T1548 | no |
 | [`shadow_file_copy`](../sigma/linux/shadow_file_copy.yml) | Shadow password database copied with cp | medium | T1003.008 | no |
@@ -63,6 +67,7 @@ a rule.
 | [`shell_pipe_to_shell`](../sigma/linux/shell_pipe_to_shell.yml) | Shell one-liner piped into a second shell | medium | T1059.004 | no |
 | [`sleep_targets_masked`](../sigma/linux/sleep_targets_masked.yml) | Suspend or hibernate targets masked with systemctl | medium | T1653 | no |
 | [`ssh_command_shell`](../sigma/linux/ssh_command_shell.yml) | Shell spawned through an ssh ProxyCommand or LocalCommand | medium | T1059.004 | no |
+| [`ssh_tunnel_no_shell`](../sigma/linux/ssh_tunnel_no_shell.yml) | SSH tunnel opened without a remote command | low | T1572 | no |
 | [`ssm_agent_reregistered`](../sigma/linux/ssm_agent_reregistered.yml) | Amazon SSM agent registered with a new activation | medium | T1219 | no |
 | [`sudo_vim_shell_escape`](../sigma/linux/sudo_vim_shell_escape.yml) | Sudo launches Vim with an explicit shell escape | medium | T1548.003 | no |
 | [`suid_or_htpasswd_search`](../sigma/linux/suid_or_htpasswd_search.yml) | Search for SUID binaries or .htpasswd files | high | T1083, T1552.001 | no |
@@ -72,9 +77,11 @@ a rule.
 | [`triple_cross_execve_hijack`](../sigma/linux/triple_cross_execve_hijack.yml) | Triple Cross rootkit execve_hijack started | high | T1014 | no |
 | [`triple_cross_tc_install`](../sigma/linux/triple_cross_tc_install.yml) | Triple Cross rootkit tc filter install | high | T1014 | no |
 | [`trufflehog_scan`](../sigma/linux/trufflehog_scan.yml) | TruffleHog credential scan | medium | T1552.001 | no |
+| [`tunnel_tool`](../sigma/linux/tunnel_tool.yml) | Tunneling tool started | medium | T1572, T1090 | no |
 | [`ufw_disabled`](../sigma/linux/ufw_disabled.yml) | UFW firewall disabled or stopped | medium | T1562.004 | no |
 | [`unshadow_live_password_databases`](../sigma/linux/unshadow_live_password_databases.yml) | Unshadow combines live account and password databases | medium | T1003.008 | no |
 | [`user_added_to_root_group`](../sigma/linux/user_added_to_root_group.yml) | User added to the root or sudoers group with usermod | medium | T1098 | no |
+| [`video_capture`](../sigma/linux/video_capture.yml) | Webcam recorded from the command line | low | T1125 | no |
 | [`vim_shell_escape`](../sigma/linux/vim_shell_escape.yml) | Shell spawned from vim's command line | high | T1059.004 | no |
 
 ## Windows (`sigma/windows/`)
