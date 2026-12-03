@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/dev/shm/chisel",
+    "cmdline": "chisel client 203.0.113.7:8080 R:socks"
+  },
+  "non_matching": {
+    "image": "/usr/bin/chisel-docs",
+    "cmdline": "chisel-docs --help",
+    "note": "Near miss: the tool's name must end the path, not start a longer name."
+  }
+}

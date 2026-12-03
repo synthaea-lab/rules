@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/ffmpeg",
+    "cmdline": "ffmpeg -f v4l2 -i /dev/video0 -frames:v 1 /tmp/.c.jpg"
+  },
+  "non_matching": {
+    "image": "/usr/bin/ffmpeg",
+    "cmdline": "ffmpeg -i clip.mp4 -vf scale=640:-1 small.mp4",
+    "note": "Near miss: transcoding a file reads no capture device."
+  }
+}
