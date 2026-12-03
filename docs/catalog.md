@@ -41,6 +41,7 @@ a rule.
 | [`java_spawned_shell_or_downloader`](../sigma/linux/java_spawned_shell_or_downloader.yml) | Java process starting a shell, downloader or Python | medium | T1190, T1059.004 | yes |
 | [`kaspersky_stopped`](../sigma/linux/kaspersky_stopped.yml) | Kaspersky Endpoint Security stopped | high | T1562.001 | no |
 | [`lolbin_shell_breakout`](../sigma/linux/lolbin_shell_breakout.yml) | GTFOBins - system binary used to spawn a shell | high | T1059.004, T1548 | no |
+| [`network_sniffing`](../sigma/linux/network_sniffing.yml) | Packet capture tool started on a named interface | low | T1040 | no |
 | [`nice_shell`](../sigma/linux/nice_shell.yml) | Shell started under nice | high | T1059.004 | no |
 | [`node_spawned_credential_scanner`](../sigma/linux/node_spawned_credential_scanner.yml) | Node or Bun starting a credential scanner | high | T1552.001 | yes |
 | [`nohup_from_tmp`](../sigma/linux/nohup_from_tmp.yml) | nohup running a program from /tmp | medium | T1059.004 | no |
