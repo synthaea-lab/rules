@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/systemd-run",
+    "cmdline": "systemd-run --user --on-calendar=*:0/5 /home/user/.cache/.update"
+  },
+  "non_matching": {
+    "image": "/usr/bin/systemd-run",
+    "cmdline": "systemd-run --scope --user firefox",
+    "note": "Near miss: systemd-run without a timer option runs the command now, in a scope or a service."
+  }
+}

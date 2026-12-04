@@ -15,6 +15,7 @@ a rule.
 
 | Rule | Title | Level | ATT&CK | Lineage |
 | --- | --- | --- | --- | --- |
+| [`account_locked`](../sigma/linux/account_locked.yml) | Local account locked or expired | low | T1531 | no |
 | [`apt_hook_shell`](../sigma/linux/apt_hook_shell.yml) | Shell spawned through an apt Pre-Invoke hook | medium | T1059.004 | no |
 | [`audio_capture`](../sigma/linux/audio_capture.yml) | Audio recorded from the command line | low | T1123 | no |
 | [`audit_collection_disabled`](../sigma/linux/audit_collection_disabled.yml) | Linux audit collection explicitly disabled with auditctl | medium | T1562.001 | no |
@@ -38,6 +39,7 @@ a rule.
 | [`flock_shell`](../sigma/linux/flock_shell.yml) | Shell started under flock -u | high | T1059.004 | no |
 | [`gcc_wrapper_shell`](../sigma/linux/gcc_wrapper_shell.yml) | Shell spawned through gcc -wrapper | high | T1059.004 | no |
 | [`gobrat_payload_discovery`](../sigma/linux/gobrat_payload_discovery.yml) | GobRAT payload names searched with grep | high | T1082 | no |
+| [`hidden_temp_exec`](../sigma/linux/hidden_temp_exec.yml) | Hidden program executed from a temporary directory | medium | T1564.001 | no |
 | [`history_file_deleted`](../sigma/linux/history_file_deleted.yml) | Shell history file deleted | medium | T1070.003 | no |
 | [`java_spawned_shell_or_downloader`](../sigma/linux/java_spawned_shell_or_downloader.yml) | Java process starting a shell, downloader or Python | medium | T1190, T1059.004 | yes |
 | [`kaspersky_stopped`](../sigma/linux/kaspersky_stopped.yml) | Kaspersky Endpoint Security stopped | high | T1562.001 | no |
@@ -73,6 +75,7 @@ a rule.
 | [`suid_or_htpasswd_search`](../sigma/linux/suid_or_htpasswd_search.yml) | Search for SUID binaries or .htpasswd files | high | T1083, T1552.001 | no |
 | [`susp_tmp_exec`](../sigma/linux/susp_tmp_exec.yml) | Executable launched from a temporary or world-writable directory | medium | T1059, T1036 | no |
 | [`syslog_cleared`](../sigma/linux/syslog_cleared.yml) | Syslog file removed, truncated or redirected | high | T1070.002 | no |
+| [`systemd_run_timer`](../sigma/linux/systemd_run_timer.yml) | Transient systemd timer scheduled with systemd-run | medium | T1053.006 | no |
 | [`touch_timestomp_service`](../sigma/linux/touch_timestomp_service.yml) | Timestamps altered on a systemd service file with touch | medium | T1070.006 | no |
 | [`triple_cross_execve_hijack`](../sigma/linux/triple_cross_execve_hijack.yml) | Triple Cross rootkit execve_hijack started | high | T1014 | no |
 | [`triple_cross_tc_install`](../sigma/linux/triple_cross_tc_install.yml) | Triple Cross rootkit tc filter install | high | T1014 | no |

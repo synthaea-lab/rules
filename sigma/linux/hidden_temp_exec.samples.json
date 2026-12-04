@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/dev/shm/.x/kworker",
+    "cmdline": "/dev/shm/.x/kworker -c 203.0.113.7"
+  },
+  "non_matching": {
+    "image": "/home/user/.local/bin/black",
+    "cmdline": "/home/user/.local/bin/black src",
+    "note": "Near miss: a dot-named directory outside the temporary directories, where pip --user installs scripts."
+  }
+}

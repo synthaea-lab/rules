@@ -1,0 +1,27 @@
+title: Transient systemd Timer Scheduled with systemd-run
+description: Detects systemd-run scheduling a command on a timer (--on-calendar, --on-active,
+  --on-boot, --on-startup, --on-unit-active, --on-unit-inactive, --on-clock-change,
+  --on-timezone-change). The transient timer runs the command later, as root or as the user, with no
+  unit file on disk for a persistence write check to see. Packages and administrators install
+  timers as unit files; scheduling one from the command line is rare.
+tags:
+- attack.execution
+- attack.persistence
+- attack.privilege_escalation
+- attack.t1053.006
+level: medium
+falsepositives:
+- An administrator deferring a one-off job, such as a reboot, with systemd-run --on-active
+detection:
+  selection:
+    Image|endswith: '/systemd-run'
+    CommandLine|contains:
+    - '--on-calendar'
+    - '--on-active'
+    - '--on-boot'
+    - '--on-startup'
+    - '--on-unit-active'
+    - '--on-unit-inactive'
+    - '--on-clock-change'
+    - '--on-timezone-change'
+  condition: selection

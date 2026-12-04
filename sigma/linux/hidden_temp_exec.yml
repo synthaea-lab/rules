@@ -1,0 +1,16 @@
+title: Hidden Program Executed from a Temporary Directory
+description: Detects a program started from a dot-named file or directory under /tmp, /var/tmp or
+  /dev/shm. Intruders drop their tools there under a leading dot so a plain ls does not list them.
+  Package managers and installers do not run programs from hidden temporary paths.
+tags:
+- attack.defense_evasion
+- attack.t1564.001
+level: medium
+falsepositives:
+- An AppImage, which mounts itself under /tmp/.mount_<name> and runs from there
+detection:
+  selection:
+    Image|re: '^/(tmp|var/tmp|dev/shm)/(.+/)?\.[^/]+'
+  filter_appimage:
+    Image|startswith: '/tmp/.mount_'
+  condition: selection and not filter_appimage
