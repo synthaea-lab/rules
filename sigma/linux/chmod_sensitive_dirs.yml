@@ -1,9 +1,11 @@
 title: chmod on a file under /tmp, /etc or /opt
 description: chmod run on a path under /tmp, /etc or /opt, where an intruder makes a dropped payload
   executable, loosens a configuration file or plants a setuid copy. Package maintainer scripts
-  (postinst configure under /etc), update-shells, apt-key's temporary keyring, mkinitramfs, Landscape
-  and the Ubuntu AppArmor tunable are filtered out by their exact command or by the parent's command
-  line. Measured on the benign corpus (Debian 12, 2026-12-02, apt update and install, builds,
+  (postinst configure under /etc), update-shells, apt-key's temporary keyring, mkinitramfs, dracut's
+  staging tree, Landscape and the Ubuntu AppArmor tunable are filtered out by their exact command or
+  by the parent's command line. dracut (RHEL 9, lab 2026-12-04) ran 30 chmod on its staging tree
+  under /var/tmp/dracut.<id> per image build; the filter needs both that path and dracut as the
+  parent, and spares nothing else. Measured on the benign corpus (Debian 12, 2026-12-02, apt update and install, builds,
   timers, pip, git, curl, 10 idle minutes) it made no hit. Adapted from SigmaHQ (DRL 1.1), detection
   unchanged.
 tags:
@@ -33,6 +35,10 @@ detection:
     CommandLine|startswith: chmod 700 /tmp/apt-key-gpghome.
   filter_main_mkinitramfs:
     CommandLine|startswith: chmod 755 /var/tmp/mkinitramfs
+  filter_main_dracut:
+    CommandLine|startswith: chmod
+    CommandLine|contains: ' /var/tmp/dracut.'
+    ParentCommandLine|contains: '/bin/dracut '
   filter_main_landscape:
     CommandLine: chmod 0775 /etc/landscape/
   filter_main_ubuntu_apparmor:
