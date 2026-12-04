@@ -1,0 +1,26 @@
+title: Shell Trap That Launches a Payload
+description: Detects a shell started with an inline trap whose action fetches, decodes or starts a
+  program (nohup, curl, wget, base64, a /dev/tcp socket, a pipe into a shell, an interpreter
+  one-liner, or a script under /tmp, /var/tmp or /dev/shm). The trap builtin runs its action
+  later, when the shell receives the signal or exits, so the payload starts with no exec tied to
+  the command that planted it. Scripts that clean up on exit trap rm, kill or a function; a trap
+  that starts a downloader or a temp script is rare outside attacks.
+tags:
+- attack.privilege_escalation
+- attack.persistence
+- attack.t1546.005
+level: medium
+falsepositives:
+- An inline build or CI one-liner whose exit trap uploads logs with curl
+detection:
+  selection_shell:
+    Image|endswith:
+    - '/sh'
+    - '/bash'
+    - '/dash'
+    - '/zsh'
+    - '/ksh'
+    - '/busybox'
+  selection_trap:
+    CommandLine|re: '(^|[\s;&|(])trap\s+(--\s+)?[''"][^''"]*(nohup|curl|wget|/dev/tcp/|/dev/udp/|base64|\|\s*(ba|da|z|k)?sh\b|\b(ba|da|z|k)?sh\s+(-c\s+)?/(tmp|var/tmp|dev/shm)/|python[0-9.]*\s+-c|perl\s+-e|\bnc\s)'
+  condition: selection_shell and selection_trap

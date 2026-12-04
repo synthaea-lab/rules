@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/dash",
+    "cmdline": "sh -c trap \"nohup sh /tmp/.cache-u/run.sh\" EXIT"
+  },
+  "non_matching": {
+    "image": "/usr/bin/bash",
+    "cmdline": "bash -c tmp=$(mktemp); trap \"rm -f $tmp\" EXIT; curl -fsS -o $tmp https://example.org/install.sh",
+    "note": "Near miss: the trap only removes a temp file; curl runs in the shell body, outside the trap action, which is the rule's boundary."
+  }
+}
