@@ -1,0 +1,19 @@
+title: Source Compiled from a Temporary Directory
+description: Detects the compiler proper (cc1 or cc1plus under gcc, cc and g++, clang, or tcc)
+  compiling a C or C++ source that sits directly in /tmp or /var/tmp, under a dot-named
+  directory there, or anywhere under /dev/shm. An intruder who cannot bring a binary for the host
+  delivers source instead and builds it in place, as with kernel exploits fetched to /tmp and
+  compiled there. Package builds (pip, setuptools probes, DKMS) compile in a named subdirectory
+  of /tmp or outside it, and developers build in their own trees.
+tags:
+- attack.defense_evasion
+- attack.t1027.004
+level: medium
+falsepositives:
+- A developer compiling a scratch file saved directly in /tmp
+detection:
+  selection_compiler:
+    Image|re: '/(cc1|cc1plus|tcc|clang(\+\+)?(-[0-9.]+)?)$'
+  selection_source:
+    CommandLine|re: '(^|\s)/(dev/shm/\S*|(var/)?tmp/([^/\s]+|(\S*/)?\.[^/\s]+/\S*))\.(c|cc|cpp|cxx|c\+\+)(\s|$)'
+  condition: selection_compiler and selection_source
