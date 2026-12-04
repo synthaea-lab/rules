@@ -1,0 +1,22 @@
+title: Local Account Locked or Expired
+description: Detects a local account locked or expired from the command line (passwd -l, usermod
+  -L, chage -E 0). An intruder or a destructive payload locks administrators out to slow the
+  response. Administrators lock departing users' accounts too, which is why the level is low.
+  Clearing an expiry (chage -E -1) and setting a future date are outside this rule.
+tags:
+- attack.impact
+- attack.t1531
+level: low
+falsepositives:
+- An administrator offboarding a user or disabling a service account
+detection:
+  selection_passwd:
+    Image|endswith: '/passwd'
+    CommandLine|re: '(^|\s)(-l|--lock)(\s|$)'
+  selection_usermod:
+    Image|endswith: '/usermod'
+    CommandLine|re: '(^|\s)(-L|--lock)(\s|$)'
+  selection_chage:
+    Image|endswith: '/chage'
+    CommandLine|re: '(^|\s)(-E|--expiredate)[ =]0(\s|$)'
+  condition: selection_passwd or selection_usermod or selection_chage

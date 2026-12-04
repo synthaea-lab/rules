@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/sbin/usermod",
+    "cmdline": "usermod -L admin"
+  },
+  "non_matching": {
+    "image": "/usr/bin/passwd",
+    "cmdline": "passwd -S admin",
+    "note": "Near miss: passwd reporting an account's status does not lock it."
+  }
+}
