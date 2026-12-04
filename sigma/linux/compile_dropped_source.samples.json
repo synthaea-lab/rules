@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/lib/gcc/x86_64-linux-gnu/12/cc1",
+    "cmdline": "/usr/lib/gcc/x86_64-linux-gnu/12/cc1 -quiet -imultiarch x86_64-linux-gnu /tmp/exploit.c -quiet -dumpdir /tmp/ -dumpbase exploit.c -mtune=generic -march=x86-64 -o /tmp/ccQ2xV9a.s"
+  },
+  "non_matching": {
+    "image": "/usr/lib/gcc/x86_64-linux-gnu/12/cc1",
+    "cmdline": "/usr/lib/gcc/x86_64-linux-gnu/12/cc1 -quiet -I/usr/include/python3.11 /tmp/pip-install-3k2j/pkg_abc/src/speedups.c -quiet -dumpbase speedups.c -o /tmp/ccR8pL1b.s",
+    "note": "Near miss: a pip build compiles in a named subdirectory of /tmp; the rule's boundary is a source directly in /tmp, under a dot-named directory there, or under /dev/shm."
+  }
+}
