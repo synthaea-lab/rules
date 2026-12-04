@@ -1,0 +1,25 @@
+title: System Logging Service Stopped or Disabled
+description: Detects systemctl or service stopping, disabling or masking the host's log
+  collector (rsyslog, syslog-ng, systemd-journald and its sockets), which blinds both the local
+  logs and any forwarding to a SIEM before an intruder acts. A package upgrade restarts these
+  services, it does not stop them.
+tags:
+- attack.defense_evasion
+- attack.t1562.006
+level: medium
+falsepositives:
+- An administrator replacing one syslog daemon with another
+detection:
+  selection_systemctl:
+    Image|endswith: '/systemctl'
+    CommandLine|re: '(^|\s)(stop|disable|mask|kill)(\s|$)'
+  selection_service:
+    Image|endswith: '/service'
+    CommandLine|re: '(^|\s)stop(\s|$)'
+  selection_daemon:
+    CommandLine|contains:
+    - 'rsyslog'
+    - 'syslog-ng'
+    - 'systemd-journald'
+    - 'syslog.socket'
+  condition: (selection_systemctl or selection_service) and selection_daemon

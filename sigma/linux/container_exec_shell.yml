@@ -1,0 +1,24 @@
+title: Shell Opened Inside a Container from the Host
+description: Detects docker, podman, nerdctl, crictl or kubectl exec starting a shell inside a
+  running container. An intruder holding the host or a cluster credential uses it to reach a
+  container's secrets and network, or to run commands where the host's EDR does not look.
+  Developers and operators do the same while debugging, which is why the level is low.
+tags:
+- attack.execution
+- attack.t1609
+level: low
+falsepositives:
+- A developer or an operator debugging a container
+detection:
+  selection_tool:
+    Image|endswith:
+    - '/docker'
+    - '/podman'
+    - '/nerdctl'
+    - '/crictl'
+    - '/kubectl'
+  selection_exec:
+    CommandLine|re: '(^|\s)exec\s'
+  selection_shell:
+    CommandLine|re: '(\s|/)(sh|bash|ash|dash|zsh)(\s|$)'
+  condition: all of selection_*
