@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/systemctl",
+    "cmdline": "systemctl stop rsyslog.service"
+  },
+  "non_matching": {
+    "image": "/usr/bin/systemctl",
+    "cmdline": "systemctl restart rsyslog.service",
+    "note": "Near miss: a restart, which a package upgrade or a configuration change does, keeps logging."
+  }
+}

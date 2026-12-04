@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/kubectl",
+    "cmdline": "kubectl exec -it payments-7d9f -- /bin/sh"
+  },
+  "non_matching": {
+    "image": "/usr/bin/docker",
+    "cmdline": "docker exec web nginx -s reload",
+    "note": "Near miss: an exec running a program other than a shell."
+  }
+}

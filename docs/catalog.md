@@ -28,6 +28,7 @@ a rule.
 | [`browser_spawned_shell`](../sigma/linux/browser_spawned_shell.yml) | Browser spawned a shell | medium | T1189, T1059.004 | yes |
 | [`capsh_shell`](../sigma/linux/capsh_shell.yml) | Shell started through capsh | high | T1059.004 | no |
 | [`chattr_immutable_removed`](../sigma/linux/chattr_immutable_removed.yml) | Immutable attribute removed with chattr -i | medium | T1222.002 | no |
+| [`container_exec_shell`](../sigma/linux/container_exec_shell.yml) | Shell opened inside a container from the host | low | T1609 | no |
 | [`crypto_miner_arguments`](../sigma/linux/crypto_miner_arguments.yml) | Cryptominer command-line arguments | high | T1496 | no |
 | [`curl_upload_to_cloud_storage`](../sigma/linux/curl_upload_to_cloud_storage.yml) | Linux curl uploads a file to a cloud storage endpoint | medium | T1567.002 | no |
 | [`curl_upload_to_paste_service`](../sigma/linux/curl_upload_to_paste_service.yml) | Linux curl uploads a file to a paste service | medium | T1567.003 | no |
@@ -75,6 +76,7 @@ a rule.
 | [`suid_or_htpasswd_search`](../sigma/linux/suid_or_htpasswd_search.yml) | Search for SUID binaries or .htpasswd files | high | T1083, T1552.001 | no |
 | [`susp_tmp_exec`](../sigma/linux/susp_tmp_exec.yml) | Executable launched from a temporary or world-writable directory | medium | T1059, T1036 | no |
 | [`syslog_cleared`](../sigma/linux/syslog_cleared.yml) | Syslog file removed, truncated or redirected | high | T1070.002 | no |
+| [`syslog_service_stopped`](../sigma/linux/syslog_service_stopped.yml) | System logging service stopped or disabled | medium | T1562.006 | no |
 | [`systemd_run_timer`](../sigma/linux/systemd_run_timer.yml) | Transient systemd timer scheduled with systemd-run | medium | T1053.006 | no |
 | [`touch_timestomp_service`](../sigma/linux/touch_timestomp_service.yml) | Timestamps altered on a systemd service file with touch | medium | T1070.006 | no |
 | [`triple_cross_execve_hijack`](../sigma/linux/triple_cross_execve_hijack.yml) | Triple Cross rootkit execve_hijack started | high | T1014 | no |
