@@ -1,0 +1,18 @@
+title: Program Started Under a Kernel Thread Name
+description: Detects a program started with an argv[0] shaped like a kernel thread name in
+  brackets (as ps shows [kworker/0:1]), or an executable itself named after a kernel thread
+  (kworker, kthreadd, ksoftirqd, kswapd, migration, rcu_*). Kernel threads never come from an
+  exec, so a started program carrying such a name is hiding in the process list, as cryptominers
+  and backdoors do with exec -a or a renamed binary.
+tags:
+- attack.defense_evasion
+- attack.t1036.004
+level: high
+falsepositives:
+- An in-house tool deliberately named after a kernel thread
+detection:
+  selection_argv:
+    CommandLine|re: '^\[[A-Za-z0-9_/:.+-]+\](\s|$)'
+  selection_image:
+    Image|re: '/(kworker|kthreadd|ksoftirqd|kswapd|migration|rcu_[a-z]+)[^/]*$'
+  condition: 1 of selection_*

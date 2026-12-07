@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/home/user/.cache/.x/sleep",
+    "cmdline": "[kworker/0:2] 600"
+  },
+  "non_matching": {
+    "image": "/usr/bin/[",
+    "cmdline": "[ -f /etc/os-release ]",
+    "note": "Near miss: the test builtin's binary, whose argv[0] is a bare bracket followed by a space, not a bracketed name."
+  }
+}
