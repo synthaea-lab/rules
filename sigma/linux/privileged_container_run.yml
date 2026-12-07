@@ -1,0 +1,30 @@
+title: Container Started with Host Access
+description: Detects docker, podman or nerdctl run or create starting a container that is
+  privileged, shares the host's process namespace, or mounts the host's root filesystem. An
+  intruder holding the container runtime deploys such a container to act on the host from a
+  process the host's own tooling attributes to the runtime, and to step out of the container
+  with chroot or nsenter. Monitoring agents and CI runners need the same flags, which is why
+  the level is medium.
+tags:
+- attack.defense_evasion
+- attack.execution
+- attack.t1610
+level: medium
+falsepositives:
+- A monitoring agent or exporter deployed with the host's PID namespace or root mounted read-only
+- A CI runner starting a privileged docker-in-docker container
+detection:
+  selection_tool:
+    Image|endswith:
+    - '/docker'
+    - '/podman'
+    - '/nerdctl'
+  selection_run:
+    CommandLine|re: '(^|\s)(run|create)\s'
+  host_privileged:
+    CommandLine|re: '(^|\s)--privileged(=true)?(\s|$)'
+  host_pid:
+    CommandLine|re: '(^|\s)--pid(=|\s+)host(\s|$)'
+  host_root_mount:
+    CommandLine|re: '(^|\s)((-v|--volume)(=|\s+)/:|--mount(=|\s+)(\S*,)?(source|src)=/(,|\s|$))'
+  condition: selection_tool and selection_run and 1 of host_*

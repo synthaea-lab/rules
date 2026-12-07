@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/docker",
+    "cmdline": "docker run --rm -it --privileged -v /:/host alpine chroot /host sh"
+  },
+  "non_matching": {
+    "image": "/usr/bin/docker",
+    "cmdline": "docker run --rm -v /srv/app:/app -w /app node:20 npm test",
+    "note": "Near miss: a container mounting a host subdirectory, unprivileged and in its own PID namespace."
+  }
+}
