@@ -17,6 +17,7 @@ yara/<category>/<family-or-technique>.yar
 | [`yara/webshell/webshell_php_superglobal_exec.yar`](../yara/webshell/webshell_php_superglobal_exec.yar) | `webshell_php_superglobal_exec` | T1505.003 | critical |
 | [`yara/webshell/webshell_jsp_runtime_exec.yar`](../yara/webshell/webshell_jsp_runtime_exec.yar) | `webshell_jsp_runtime_exec` | T1505.003 | critical |
 | [`yara/lab/synthaea_lab_payload.yar`](../yara/lab/synthaea_lab_payload.yar) | `synthaea_lab_payload` | T1105 | low |
+| [`yara/packer/upx_packed_elf.yar`](../yara/packer/upx_packed_elf.yar) | `upx_packed_elf` | T1027.002 | medium |
 
 [`RuleSet::load_dir`](https://github.com/synthaea-lab/agent/blob/main/crates/yara/src/lib.rs) walks
 the whole `yara/` tree, adds every `.yar` and `.yara` file to one YARA-X compiler, and builds a

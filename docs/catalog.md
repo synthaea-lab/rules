@@ -136,6 +136,7 @@ Every host loads every YARA rule.
 | Rule | Description | Severity | ATT&CK |
 | --- | --- | --- | --- |
 | [`synthaea_lab_payload`](../yara/lab/synthaea_lab_payload.yar) | Benign lab payload marker (scenario validation) | low | T1105 |
+| [`upx_packed_elf`](../yara/packer/upx_packed_elf.yar) | ELF executable packed with UPX (UPX! header in the first KiB) | medium | T1027.002 |
 | [`webshell_jsp_runtime_exec`](../yara/webshell/webshell_jsp_runtime_exec.yar) | JSP Runtime.exec() fed directly from a request parameter - minimal webshell backdoor shape | critical | T1505.003 |
 | [`webshell_php_superglobal_exec`](../yara/webshell/webshell_php_superglobal_exec.yar) | PHP code-execution sink fed directly from a request superglobal - minimal webshell backdoor shape | critical | T1505.003 |
 
