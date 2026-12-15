@@ -1,0 +1,23 @@
+title: Non-Unique UID 0 Backdoor Account Created or Modified
+description: >
+  Detects useradd or usermod invoked with non-unique (-o / --non-unique) and
+  UID 0 (-u 0 / --uid 0) to grant a secondary account full root UID 0
+  privileges. Legitimate administration never creates duplicate UID 0 accounts.
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1098
+  - synthaea.coverage.persistence
+level: high
+falsepositives:
+  - None expected in normal Linux administration.
+detection:
+  selection_tool:
+    Image|endswith:
+      - '/useradd'
+      - '/usermod'
+  selection_non_unique:
+    CommandLine|re: '(^|\s)(-[a-zA-Z]*o|--non-unique)(\s|$)'
+  selection_uid0:
+    CommandLine|re: '(^|\s)(-u\s*0|--uid(=|\s+)0)(\s|$)'
+  condition: selection_tool and selection_non_unique and selection_uid0

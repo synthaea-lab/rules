@@ -1,0 +1,29 @@
+title: Kerberos Ticket Cache or Keytab Accessed via CLI Tool
+description: >
+  Detects command-line utilities reading, copying, or archiving Linux Kerberos
+  credential caches (/tmp/krb5cc_*) or host keytabs (/etc/krb5.keytab). Stolen
+  Kerberos tickets or keytabs allow lateral movement and impersonation across
+  Active Directory or FreeIPA domains.
+tags:
+  - attack.credential_access
+  - attack.t1558
+  - synthaea.coverage.credential_access
+level: high
+falsepositives:
+  - Kerberos/SSSD troubleshooting by an administrator inspecting a keytab.
+detection:
+  selection_tool:
+    Image|endswith:
+      - '/cat'
+      - '/cp'
+      - '/base64'
+      - '/tar'
+      - '/scp'
+      - '/curl'
+      - '/python'
+      - '/python3'
+  selection_path:
+    CommandLine|contains:
+      - '/tmp/krb5cc_'
+      - '/etc/krb5.keytab'
+  condition: selection_tool and selection_path

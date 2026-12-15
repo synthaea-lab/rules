@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/cp",
+    "cmdline": "cp /tmp/krb5cc_1000 /dev/shm/t.ccache"
+  },
+  "non_matching": {
+    "image": "/usr/bin/klist",
+    "cmdline": "klist -c /tmp/krb5cc_1000",
+    "note": "Standard klist inspection is outside this rule."
+  }
+}

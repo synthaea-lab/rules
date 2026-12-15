@@ -1,0 +1,27 @@
+title: Process Memory Dumped via CLI Debugger or dd
+description: >
+  Detects gcore, gdb dumping process memory (dump memory / generate-core-file),
+  or dd reading /proc/<pid>/mem. Intruders dump live process memory on Linux to
+  extract plaintext credentials, session tokens, or private keys from sshd,
+  databases, or web servers.
+tags:
+  - attack.credential_access
+  - attack.t1003.007
+  - synthaea.coverage.credential_access
+level: high
+falsepositives:
+  - Developers or SREs capturing a core dump of a misbehaving service with gcore
+    or gdb during incident investigation.
+detection:
+  selection_gcore:
+    Image|endswith: '/gcore'
+  selection_gdb_dump:
+    Image|endswith: '/gdb'
+    CommandLine|contains:
+      - 'dump memory'
+      - 'generate-core-file'
+      - 'gcore'
+  selection_dd_procmem:
+    Image|endswith: '/dd'
+    CommandLine|re: 'if=/proc/[0-9]+/mem'
+  condition: selection_gcore or selection_gdb_dump or selection_dd_procmem

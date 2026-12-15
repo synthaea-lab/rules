@@ -1,0 +1,27 @@
+title: Modern C2 Tunnel (ligolo/cloudflared/bore) or socat Command Execution
+description: >
+  Detects ligolo-ng, cloudflared tunnel, bore, or socat spawning a command via
+  EXEC:/SYSTEM: over a network socket. Extends tunnel_tool.yml to cover modern
+  reverse-tunnel binaries and interactive socat shells.
+tags:
+  - attack.command_and_control
+  - attack.t1572
+  - attack.t1090
+  - synthaea.coverage.command_and_control
+level: high
+falsepositives:
+  - Legitimate Cloudflare Tunnel deployments running cloudflared tunnel.
+  - Administrators using bore for temporary local port forwarding.
+detection:
+  selection_bins:
+    Image|endswith:
+      - '/ligolo-ng'
+      - '/ligolo-agent'
+      - '/bore'
+  selection_cloudflared:
+    Image|endswith: '/cloudflared'
+    CommandLine|contains: 'tunnel'
+  selection_socat_exec:
+    Image|endswith: '/socat'
+    CommandLine|re: '(?i)(EXEC|SYSTEM):'
+  condition: selection_bins or selection_cloudflared or selection_socat_exec

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/gcore",
+    "cmdline": "gcore -o /tmp/sshd.core 1124"
+  },
+  "non_matching": {
+    "image": "/usr/bin/gdb",
+    "cmdline": "gdb --version",
+    "note": "Running gdb without memory-dump commands must not trigger."
+  }
+}
