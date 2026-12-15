@@ -1,0 +1,30 @@
+title: Sensitive Linux File Exfiltrated via curl or wget Upload
+description: >
+  Detects curl (--data-binary @, -d @, -F ...=@, -T) or wget (--post-file)
+  uploading sensitive system credential or configuration paths (/etc/shadow,
+  /etc/passwd, /.ssh/, /root/, /etc/kubernetes/, /var/lib/mysql) to an arbitrary
+  remote host, complementing domain-specific cloud/paste upload rules.
+tags:
+  - attack.exfiltration
+  - attack.t1041
+  - synthaea.coverage.exfiltration
+level: high
+falsepositives:
+  - None expected in normal administration; backups should not push raw
+    /etc/shadow or SSH private keys via curl or wget.
+detection:
+  selection_curl_upload:
+    Image|endswith: '/curl'
+    CommandLine|re: '(--data-binary|--data-raw|--data|-d|-F|--form|-T|--upload-file)(=|\s+)\S*(@|/)'
+  selection_wget_upload:
+    Image|endswith: '/wget'
+    CommandLine|contains: '--post-file'
+  selection_sensitive:
+    CommandLine|contains:
+      - '/etc/shadow'
+      - '/etc/passwd'
+      - '/.ssh/'
+      - '/root/'
+      - '/etc/kubernetes/'
+      - '/var/lib/mysql'
+  condition: (selection_curl_upload or selection_wget_upload) and selection_sensitive

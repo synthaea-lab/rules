@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/sbin/useradd",
+    "cmdline": "useradd -o -u 0 -g 0 -M -d /root -s /bin/bash svcbackup"
+  },
+  "non_matching": {
+    "image": "/usr/sbin/useradd",
+    "cmdline": "useradd -m -s /bin/bash alice",
+    "note": "Creating a standard unprivileged user account must not trigger."
+  }
+}
