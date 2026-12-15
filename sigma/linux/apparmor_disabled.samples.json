@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/sbin/aa-teardown",
+    "cmdline": "aa-teardown"
+  },
+  "non_matching": {
+    "image": "/usr/sbin/aa-status",
+    "cmdline": "aa-status",
+    "note": "Querying AppArmor status does not disable confinement."
+  }
+}

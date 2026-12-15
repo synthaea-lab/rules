@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/nsenter",
+    "cmdline": "nsenter -t 1 -m -u -i -n -p -- /bin/sh"
+  },
+  "non_matching": {
+    "image": "/usr/bin/nsenter",
+    "cmdline": "nsenter -t 4215 -n ip addr",
+    "note": "Inspecting a specific non-init process network namespace is routine troubleshooting."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/curl",
+    "cmdline": "curl --unix-socket /var/run/docker.sock http://localhost/containers/json"
+  },
+  "non_matching": {
+    "image": "/usr/bin/curl",
+    "cmdline": "curl --unix-socket /run/php-fpm/www.sock http://localhost/status",
+    "note": "Querying an unrelated application Unix socket must not fire."
+  }
+}
