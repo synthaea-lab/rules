@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/bin/curl",
+    "cmdline": "curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/"
+  },
+  "non_matching": {
+    "image": "/usr/bin/curl",
+    "cmdline": "curl -s https://example.com/health",
+    "note": "Normal outbound HTTP requests must not trigger the IMDS rule."
+  }
+}

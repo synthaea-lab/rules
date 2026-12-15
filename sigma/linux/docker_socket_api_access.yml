@@ -1,0 +1,27 @@
+title: Direct Access to Docker or Containerd Socket via CLI Tool
+description: >
+  Detects curl, socat, or Python directly accessing the Docker or containerd
+  Unix domain socket. Reaching the container runtime socket from inside a
+  container or unprivileged shell allows creating a privileged container to
+  escape to the host with root privileges.
+tags:
+  - attack.privilege_escalation
+  - attack.t1611
+  - synthaea.coverage.privilege_escalation
+level: high
+falsepositives:
+  - Local DevOps debugging scripts querying the Docker Engine API over the Unix
+    socket.
+detection:
+  selection_tool:
+    Image|endswith:
+      - '/curl'
+      - '/socat'
+      - '/python'
+      - '/python3'
+  selection_socket:
+    CommandLine|contains:
+      - '/var/run/docker.sock'
+      - '/run/docker.sock'
+      - '/run/containerd/containerd.sock'
+  condition: selection_tool and selection_socket

@@ -1,0 +1,21 @@
+title: Host Namespace Entry via nsenter Targeting PID 1
+description: >
+  Detects nsenter targeting PID 1 with mount, PID, network, or all-namespace
+  flags. Intruders inside a privileged or host-PID container use nsenter -t 1
+  to step directly into the host's root namespaces.
+tags:
+  - attack.privilege_escalation
+  - attack.t1611
+  - synthaea.coverage.privilege_escalation
+level: high
+falsepositives:
+  - Host administrators using nsenter to inspect a container or init namespace
+    during incident response.
+detection:
+  selection_tool:
+    Image|endswith: '/nsenter'
+  selection_pid1:
+    CommandLine|re: '(^|\s)(-t\s*1|--target(=|\s+)1)(\s|$)'
+  selection_ns:
+    CommandLine|re: '(^|\s)(-[a-zA-Z]*[mpna]|--mount|--pid|--net|--all)(\s|$)'
+  condition: selection_tool and selection_pid1 and selection_ns

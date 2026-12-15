@@ -1,0 +1,19 @@
+title: AppArmor Profiles Disabled or Torn Down
+description: >
+  Detects aa-teardown or aa-disable being invoked to unload or disable AppArmor
+  mandatory access control profiles on Linux. Disabling AppArmor weakens process
+  confinement before running payloads or exploiting services.
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+  - synthaea.coverage.defense_evasion
+level: medium
+falsepositives:
+  - Administrators temporarily disabling an AppArmor profile while debugging a
+    service confinement issue.
+detection:
+  selection:
+    Image|endswith:
+      - '/aa-teardown'
+      - '/aa-disable'
+  condition: selection

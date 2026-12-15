@@ -1,0 +1,30 @@
+title: Cloud Instance Metadata Service Queried from CLI
+description: >
+  Detects command-line HTTP or network tools querying the cloud Instance
+  Metadata Service (169.254.169.254 for AWS/GCP/Azure or 169.254.170.2 for AWS
+  ECS). Intruders query IMDS after initial access to steal temporary IAM role
+  credentials and instance identity tokens.
+tags:
+  - attack.credential_access
+  - attack.t1552.005
+  - synthaea.coverage.credential_access
+level: high
+falsepositives:
+  - Cloud-init or instance provisioning scripts querying metadata during boot.
+  - Monitoring or backup agents fetching instance tags via curl.
+detection:
+  selection_tool:
+    Image|endswith:
+      - '/curl'
+      - '/wget'
+      - '/python'
+      - '/python3'
+      - '/perl'
+      - '/ruby'
+      - '/nc'
+      - '/ncat'
+  selection_imds:
+    CommandLine|contains:
+      - '169.254.169.254'
+      - '169.254.170.2'
+  condition: selection_tool and selection_imds
