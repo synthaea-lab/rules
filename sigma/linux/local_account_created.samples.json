@@ -1,0 +1,11 @@
+{
+  "matching": {
+    "image": "/usr/sbin/usermod",
+    "cmdline": "usermod --append --groups wheel svcbackdoor"
+  },
+  "non_matching": {
+    "image": "/usr/sbin/usermod",
+    "cmdline": "usermod -aG admin-team root",
+    "note": "Near miss: non-admin group name starting with 'admin-' and target username 'root' must not trigger the admin-group rule."
+  }
+}
