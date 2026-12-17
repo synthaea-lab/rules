@@ -41,6 +41,7 @@ detection:
     ParentCommandLine|contains:
     - '/bin/dracut '
     - '/sbin/dracut '
+    - '/plymouth-populate-initrd '
   filter_main_landscape:
     CommandLine: chmod 0775 /etc/landscape/
   filter_main_ubuntu_apparmor:
