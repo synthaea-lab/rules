@@ -38,7 +38,9 @@ detection:
   filter_main_dracut:
     CommandLine|startswith: chmod
     CommandLine|contains: ' /var/tmp/dracut.'
-    ParentCommandLine|contains: '/bin/dracut '
+    ParentCommandLine|contains:
+    - '/bin/dracut '
+    - '/sbin/dracut '
   filter_main_landscape:
     CommandLine: chmod 0775 /etc/landscape/
   filter_main_ubuntu_apparmor:

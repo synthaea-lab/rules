@@ -1,0 +1,28 @@
+title: Local Account Granted Administrative Group Membership
+description: >
+  Detects a local account created with or added to a privileged administrative group
+  (wheel, sudo, root, admin, or GID 0) via useradd, usermod, gpasswd, or adduser. After
+  a root compromise an intruder often creates a backdoor account or grants an existing
+  account sudo/wheel/root group membership so privileged access survives a reboot or
+  password change. Ordinary non-privileged account creation (such as useradd -m -s
+  /bin/bash alice) and non-admin group changes are excluded.
+tags:
+  - attack.persistence
+  - attack.t1136.001
+  - synthaea.coverage.persistence
+level: medium
+falsepositives:
+  - Legitimate administrator provisioning a new sudo-capable user
+detection:
+  selection_shadow_tools:
+    Image|endswith:
+      - '/useradd'
+      - '/usermod'
+    CommandLine|re: '(^|\s)(-[a-fh-zA-FH-Z]*[gG]\s*|--gr(o(u(p(s)?)?)?)?(=|\s+)|--gi(d)?(=|\s+))([^\s]*,)?["'']?(wheel|sudo|root|admin|0)["'']?(,[^\s]*)?(\s|$)'
+  selection_gpasswd:
+    Image|endswith: '/gpasswd'
+    CommandLine|re: '(^|\s)(-a|--add|-M|--members)\s+\S+\s+["'']?(wheel|sudo|root|admin)["'']?(\s|$)'
+  selection_adduser:
+    Image|endswith: '/adduser'
+    CommandLine|re: '((^|\s)(\S*/)?adduser\s+[^-]\S*\s+["'']?(wheel|sudo|root|admin)["'']?(\s|$)|(^|\s)--ingroup(=|\s+)["'']?(wheel|sudo|root|admin)["'']?(\s|$))'
+  condition: selection_shadow_tools or selection_gpasswd or selection_adduser
